@@ -92,8 +92,30 @@ class Sketch(
         width: Float,
     ) = pen.curve(c, x(x0), y(y0), x(cx), y(cy), x(x1), y(y1), width * m)
 
-    /** La teinte de l'exemplaire parmi [options]. */
-    fun pick(vararg options: Color): Color = options[shade.mod(options.size)]
+    // Color est une classe valeur : Kotlin refuse un vararg de Color, d'où ces surcharges.
+
+    /** La teinte de l'exemplaire parmi deux. */
+    fun pick(
+        a: Color,
+        b: Color,
+    ): Color = pickIn(listOf(a, b))
+
+    /** La teinte de l'exemplaire parmi trois. */
+    fun pick(
+        a: Color,
+        b: Color,
+        c: Color,
+    ): Color = pickIn(listOf(a, b, c))
+
+    /** La teinte de l'exemplaire parmi quatre. */
+    fun pick(
+        a: Color,
+        b: Color,
+        c: Color,
+        d: Color,
+    ): Color = pickIn(listOf(a, b, c, d))
+
+    private fun pickIn(options: List<Color>): Color = options[shade.mod(options.size)]
 }
 
 /** Dessine un objet du catalogue dans [box]. */
