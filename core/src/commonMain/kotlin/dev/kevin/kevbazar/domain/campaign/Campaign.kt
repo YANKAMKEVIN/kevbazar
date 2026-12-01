@@ -1,213 +1,113 @@
 package dev.kevin.kevbazar.domain.campaign
 
+import dev.kevin.kevbazar.domain.generator.BazaarGenerator
 import dev.kevin.kevbazar.domain.generator.GenParams
-import dev.kevin.kevbazar.domain.generator.LevelGenerator
-import dev.kevin.kevbazar.domain.model.Bus
-import dev.kevin.kevbazar.domain.model.Dest
-import dev.kevin.kevbazar.domain.model.Dir
-import dev.kevin.kevbazar.domain.model.Level
+import dev.kevin.kevbazar.domain.model.Market
+import dev.kevin.kevbazar.domain.model.Panorama
 
-/** Une nouveauté de la route, annoncée à l'avance puis débloquée à son niveau. */
+/** Une nouveauté de la campagne, annoncée à l'avance puis débloquée à son marché. */
 enum class Feature(
     val level: Int,
 ) {
-    LONG_BUS(11),
-    STALLS(21),
-    MYSTERY(31),
+    /** Des objets demandés par leur seule silhouette. */
+    SILHOUETTE(11),
+
+    /** Des objets à trouver par paires. */
+    PAIRS(21),
+
+    /** Des objets demandés par une énigme écrite. */
+    RIDDLE(31),
+
+    /** Des objets aux couleurs de l'étal, qui se fondent dans le décor. */
+    CAMOUFLAGE(41),
 }
 
-/** Ce que le premier passage d'un niveau apprend au joueur (une règle à la fois, par l'action). */
-enum class Lesson { TAP, BLOCKED, QUEUE, UNDO }
+/** Ce que les quatre premiers marchés apprennent (une chose à la fois, par l'action). */
+enum class Lesson { TAP, SCROLL, ZOOM, HINT }
 
 /**
- * La route : 60 niveaux en 6 gares de 10. Les quatre premiers sont faits main (ils apprennent les
- * règles), les autres sortent du générateur avec une graine choisie pour suivre la courbe de difficulté.
- * Après le niveau 60, la route continue sans fin avec des niveaux générés : pas de mur.
+ * La campagne : 60 panoramas en 6 marchés de 10. Les quatre premiers sont faits main (ils apprennent
+ * les gestes), les autres sortent du générateur avec une graine figée, et la difficulté monte de marché
+ * en marché, avec une chine corsée à la 5e et à la 10e de chaque marché et un répit juste après.
+ * Après le 60e, les marchés continuent sans fin : pas de mur.
  */
 object Campaign {
     const val LEVELS = 60
     const val STAGE = 10
     const val STAGES = LEVELS / STAGE
 
-    fun level(number: Int): Level {
-        require(number >= 1) { "Les niveaux commencent à 1" }
-        HANDMADE.getOrNull(number - 1)?.let { return it }
-        return LevelGenerator.generate(params(number), seed(number))
+    fun level(number: Int): Panorama {
+        require(number >= 1) { "Les marchés commencent à 1" }
+        Tutorial.LEVELS.getOrNull(number - 1)?.let { return it }
+        return BazaarGenerator.generate(params(number), seed(number))
     }
 
     fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
 
-    /** Gare (0..5) du niveau ; au-delà de la route, la dernière. */
+    /** Marché (0..5) du niveau ; au-delà de la campagne, le dernier. */
     fun stage(number: Int): Int = ((number - 1) / STAGE).coerceIn(0, STAGES - 1)
 
-    /** Niveaux corsés : le 5e et le 10e de chaque gare. */
+    /** Chines corsées : la 5e et la 10e de chaque marché (sauf au tout début). */
     fun isHard(number: Int): Boolean = number > STAGE / 2 && number % (STAGE / 2) == 0
 
     /** Nouveauté qui apparaît exactement à ce niveau. */
     fun unlockedAt(number: Int): Feature? = Feature.entries.firstOrNull { it.level == number }
 
-    /** Niveaux qu'il reste à gagner avant le prochain coffre, une fois [won] niveaux gagnés (1..10). */
+    /** Niveaux qu'il reste à gagner avant le prochain coffre, une fois [won] gagnés (1..10). */
     fun toNextChest(won: Int): Int = STAGE - won % STAGE
 
     /** Coffres ouverts après [won] niveaux gagnés. */
     fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
 
-    fun seed(number: Int): Long = if (number <= LEVELS) SEEDS[number - 1] else ENDLESS_SEED + number
+    fun seed(number: Int): Long = number * SEED_STEP + if (number > LEVELS) ENDLESS_SEED else 0L
 
-    /** Paramètres du générateur : la cour grandit de gare en gare, avec un répit après chaque niveau corsé. */
+    /** Réglages du générateur : le marché s'élargit et se remplit, la liste s'allonge, les nouveautés s'ajoutent. */
     fun params(number: Int): GenParams {
+        val endless = number > LEVELS
         val stage = stage(number)
-        val step = if (number > LEVELS) STAGE - 1 else (number - 1) % STAGE
-        val hard = isHard(number) || number > LEVELS
-        val base = STAGE_PARAMS[stage]
-        val extra = (step / GROWTH) + if (hard) 1 else 0
-        return base.copy(
-            buses = base.buses + extra,
-            window = if (hard) base.slots else base.window,
-            jam = base.jam + if (hard) 2 else 0,
-            minLayers = base.minLayers + if (hard) 1 else 0,
+        val step = if (endless) STAGE - 1 else (number - 1) % STAGE
+        val hard = isHard(number) || endless
+        val relief = isHard(number - 1) && !endless
+        val wants = (BASE_WANTS + stage + step / WANT_EVERY + (if (hard) 1 else 0) - (if (relief) 1 else 0)).coerceIn(BASE_WANTS, MAX_WANTS)
+        return GenParams(
+            market = if (endless) Market.entries[number % Market.entries.size] else Market.entries[stage],
+            width = BASE_WIDTH + stage * STAGE_WIDTH + step * STEP_WIDTH + (if (hard) HARD_WIDTH else 0f),
+            wants = wants,
+            silhouettes = growing(number, Feature.SILHOUETTE, MAX_SILHOUETTES),
+            pairs = growing(number, Feature.PAIRS, MAX_PAIRS),
+            riddles = growing(number, Feature.RIDDLE, MAX_RIDDLES),
+            masked = (stage + step / MASK_EVERY + (if (hard) 1 else 0)).coerceAtMost(wants - 1),
+            decoys = BASE_DECOYS + stage / 2,
+            crowd = BASE_CROWD + stage * CROWD_STEP,
+            patience = if (hard) HARD_PATIENCE else PATIENCE,
+            camouflage = number >= Feature.CAMOUFLAGE.level && (hard || number % 2 == 1),
         )
     }
 
-    private const val GROWTH = 4
-    private const val ENDLESS_SEED = 7_000L
+    /** Une nouveauté : une ligne à son apparition, puis une de plus tous les 15 niveaux, sans dépasser [max]. */
+    private fun growing(
+        number: Int,
+        feature: Feature,
+        max: Int,
+    ): Int = if (number < feature.level) 0 else (1 + (number - feature.level) / GROW_EVERY).coerceAtMost(max)
 
-    private val STAGE_PARAMS =
-        listOf(
-            GenParams(5, 5, buses = 4, dests = 3, slots = 3, window = 2, jam = 2),
-            GenParams(6, 6, buses = 7, dests = 3, slots = 4, window = 3, longRatio = 0.25, jam = 3, minLayers = 2),
-            GenParams(6, 7, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.25, stalls = 2, jam = 3, minLayers = 3),
-            GenParams(7, 7, buses = 11, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, mystery = true, minLayers = 3),
-            GenParams(
-                7,
-                7,
-                buses = 13,
-                dests = 5,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-            GenParams(
-                7,
-                8,
-                buses = 15,
-                dests = 6,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-        )
-
-    private fun bus(
-        id: Int,
-        x: Int,
-        y: Int,
-        dir: Dir,
-        dest: Dest,
-    ) = Bus(id, x, y, 2, dir, dest)
-
-    /** Niveaux faits main : un geste, un blocage, la file, puis le retour en arrière. */
-    private val HANDMADE: List<Level> =
-        listOf(
-            Level(4, 4, listOf(bus(0, 1, 1, Dir.E, Dest.MARCHE)), List(4) { Dest.MARCHE }, slots = 3),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.PLAGE)),
-                List(8) { Dest.PLAGE },
-                slots = 3,
-            ),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-                List(4) { Dest.MARCHE } + List(4) { Dest.VILLAGE } + List(4) { Dest.PLAGE },
-                slots = 2,
-            ),
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.E, Dest.MARCHE),
-                    bus(1, 3, 0, Dir.S, Dest.PLAGE),
-                    bus(2, 0, 2, Dir.N, Dest.VILLAGE),
-                    bus(3, 1, 3, Dir.E, Dest.PLAGE),
-                ),
-                List(4) { Dest.PLAGE } + List(4) { Dest.MARCHE } + List(4) { Dest.PLAGE } + List(4) { Dest.VILLAGE },
-                slots = 2,
-            ),
-        )
-
-    /** Graines retenues par `outils/ChoisirGraines` (une par niveau, les quatre premières inutilisées). */
-    private val SEEDS: LongArray =
-        longArrayOf(
-            0,
-            0,
-            0,
-            0,
-            5000,
-            6000,
-            7001,
-            8002,
-            9000,
-            10008,
-            11000,
-            12004,
-            13011,
-            14002,
-            15005,
-            16003,
-            17006,
-            18000,
-            19001,
-            20004,
-            21001,
-            22001,
-            23006,
-            24001,
-            25001,
-            26000,
-            27004,
-            28000,
-            29000,
-            30004,
-            31002,
-            32001,
-            33003,
-            34000,
-            35000,
-            36002,
-            37004,
-            38004,
-            39001,
-            40000,
-            41000,
-            42001,
-            43002,
-            44006,
-            45001,
-            46001,
-            47009,
-            48004,
-            49006,
-            50008,
-            51000,
-            52000,
-            53010,
-            54005,
-            55002,
-            56009,
-            57000,
-            58014,
-            59001,
-            60003,
-        )
+    private const val SEED_STEP = 1_000L
+    private const val ENDLESS_SEED = 7_000_000L
+    private const val BASE_WANTS = 3
+    private const val MAX_WANTS = 8
+    private const val WANT_EVERY = 4
+    private const val MASK_EVERY = 3
+    private const val BASE_WIDTH = 150f
+    private const val STAGE_WIDTH = 34f
+    private const val STEP_WIDTH = 5f
+    private const val HARD_WIDTH = 24f
+    private const val BASE_DECOYS = 3
+    private const val BASE_CROWD = 0.5f
+    private const val CROWD_STEP = 0.12f
+    private const val PATIENCE = 7
+    private const val HARD_PATIENCE = 5
+    private const val MAX_SILHOUETTES = 3
+    private const val MAX_PAIRS = 2
+    private const val MAX_RIDDLES = 2
+    private const val GROW_EVERY = 15
 }

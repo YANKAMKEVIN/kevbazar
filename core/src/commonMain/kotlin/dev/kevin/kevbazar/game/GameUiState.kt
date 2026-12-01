@@ -2,12 +2,12 @@ package dev.kevin.kevbazar.game
 
 import dev.kevin.kevbazar.domain.campaign.Feature
 import dev.kevin.kevbazar.domain.campaign.Lesson
-import dev.kevin.kevbazar.domain.model.Blocker
-import dev.kevin.kevbazar.domain.model.GameState
-import dev.kevin.kevbazar.domain.model.LossReason
+import dev.kevin.kevbazar.domain.model.Clue
+import dev.kevin.kevbazar.domain.model.HuntState
+import dev.kevin.kevbazar.domain.model.Kind
 import dev.kevin.kevbazar.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un marché de la campagne, ou le marché du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -18,7 +18,7 @@ sealed interface GameMode {
     ) : GameMode
 }
 
-/** Fenêtre affichée par-dessus le plateau (le plateau ne bouge jamais). */
+/** Fenêtre affichée par-dessus le marché (le marché ne bouge jamais). */
 sealed interface Overlay {
     data object None : Overlay
 
@@ -28,53 +28,94 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Niveaux restants avant le prochain coffre (route seulement). */
+        /** Le bilan de la chine, en une phrase. */
+        val verdict: String,
+        /** Marchés restants avant le prochain coffre (campagne seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Marché dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
         /** Nouveauté qui arrive au niveau suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après le marché du jour, ou 0 en campagne. */
         val streak: Int,
     ) : Overlay
 
+    /** Le vendeur a rangé : [reason] explique la règle. */
     data class Lost(
-        val reason: LossReason,
+        val reason: String,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
+/** Ton du bandeau : une info, une bonne trouvaille, ou un avertissement (toujours avec son symbole). */
+enum class Tone { INFO, GOOD, WARN }
+
+/** Une phrase de Babou dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
+data class Note(
+    val text: String,
+    val tone: Tone,
+    val stamp: Int,
+)
+
+/** Une case de la liste : le genre (dessin ou ombre), la façon de demander, la phrase pour le lire. */
+data class WantCard(
+    val kind: Kind,
+    val clue: Clue,
+    val count: Int,
+    val ask: String,
+)
+
+/** Demande à l'écran d'amener la vue sur un point du marché (l'indice) ; [stamp] change à chaque demande. */
+data class Focus(
+    val x: Float,
+    val y: Float,
     val stamp: Int,
 )
 
 data class GameUiState(
     val mode: GameMode,
-    val game: GameState,
-    val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    val game: HuntState,
+    val wants: List<WantCard>,
+    val note: Note? = null,
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
+    val focus: Focus? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
+    /** Objet montré par la main du tutoriel. */
     val pointAt: Int? = null,
     val overlay: Overlay = Overlay.None,
-    /** Prochaine nouveauté de la route, annoncée sous le plateau. */
+    /** Prochaine nouveauté de la campagne, annoncée dans le bandeau. */
     val upcoming: Feature? = null,
+    val canRetry: Boolean = false,
+    val canRestart: Boolean = false,
+    /** Étoiles encore possibles si la chine se termine maintenant. */
+    val stars: Int = 3,
 )
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Toucher le point ([x], [y]) du marché, avec une zone tactile de [touch] unités. */
+    data class Tapped(
+        val x: Float,
+        val y: Float,
+        val touch: Float,
     ) : GameEvent
 
-    data object UndoClicked : GameEvent
+    /** Désigner un objet (lecteur d'écran). */
+    data class ObjectPicked(
+        val obj: Int,
+    ) : GameEvent
 
-    data object HintClicked : GameEvent
+    /** Toucher une case de la liste : Babou lit ce qu'elle demande. */
+    data class WantTapped(
+        val want: Int,
+    ) : GameEvent
+
+    /** Demander l'aide de Babou ; ([viewX], [viewY]) est le centre de la vue. */
+    data class HintClicked(
+        val viewX: Float = 0f,
+        val viewY: Float = 0f,
+    ) : GameEvent
+
+    /** Reprendre après que le vendeur a rangé. */
+    data object RetryClicked : GameEvent
 
     data object RestartClicked : GameEvent
 
@@ -90,18 +131,19 @@ sealed interface GameEvent {
     data object HomeClicked : GameEvent
 }
 
-/** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
-interface BoardFeedback {
-    fun exit()
+/** Sons et vibrations de la chine (fournis par l'appli, muets en test). */
+interface HuntFeedback {
+    fun appear()
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun found()
 
-    fun depart()
+    fun land()
 
-    fun blocked()
+    fun complete()
 
-    fun undo()
+    fun miss()
+
+    fun retry()
 
     fun hint()
 
@@ -109,16 +151,18 @@ interface BoardFeedback {
 
     fun lose()
 
-    object Silent : BoardFeedback {
-        override fun exit() = Unit
+    object Silent : HuntFeedback {
+        override fun appear() = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun found() = Unit
 
-        override fun depart() = Unit
+        override fun land() = Unit
 
-        override fun blocked() = Unit
+        override fun complete() = Unit
 
-        override fun undo() = Unit
+        override fun miss() = Unit
+
+        override fun retry() = Unit
 
         override fun hint() = Unit
 

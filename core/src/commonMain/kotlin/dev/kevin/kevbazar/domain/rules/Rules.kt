@@ -1,168 +1,112 @@
 package dev.kevin.kevbazar.domain.rules
 
-import dev.kevin.kevbazar.domain.model.Blocker
-import dev.kevin.kevbazar.domain.model.Bus
-import dev.kevin.kevbazar.domain.model.Cell
-import dev.kevin.kevbazar.domain.model.Dest
-import dev.kevin.kevbazar.domain.model.Docked
-import dev.kevin.kevbazar.domain.model.GameState
-import dev.kevin.kevbazar.domain.model.Level
-import dev.kevin.kevbazar.domain.model.LossReason
-import dev.kevin.kevbazar.domain.model.MoveEvent
+import dev.kevin.kevbazar.domain.model.HuntState
 import dev.kevin.kevbazar.domain.model.MoveResult
+import dev.kevin.kevbazar.domain.model.Panorama
+import dev.kevin.kevbazar.domain.model.Spotted
 import dev.kevin.kevbazar.domain.model.Status
 
 /**
- * Règles de la gare.
- *  - Un minibus sort s'il a la voie libre devant lui jusqu'au bord de la cour ; il se range à quai.
- *  - Le voyageur en tête de file monte dans un minibus à quai de sa destination (le plus rempli d'abord).
- *  - Un minibus plein s'en va et libère sa place.
- *  - Gagné quand la file est vide ; perdu quand le quai est plein et que personne ne peut monter.
+ * Règles de la chine.
+ *  - Toucher un objet de la liste le trouve ; une paire demande ses deux exemplaires ; la liste
+ *    entièrement cochée, la chine est gagnée.
+ *  - Toucher un autre objet, ou le décor, est un raté : on dit ce qu'on a touché.
+ *  - Toucher un objet déjà trouvé ne compte pas.
+ *  - Si le panorama fixe une patience, au bout de ce nombre de ratés le vendeur range son étal ; une
+ *    reprise remet la patience à neuf et garde les trouvailles.
  */
 object Rules {
-    const val MAX_BUSES = 60
+    /** Codage des gestes sauvegardés : un objet trouvé vaut son numéro. */
+    const val MAX_OBJECTS = 400
 
-    fun initial(level: Level): GameState {
-        require(level.buses.size <= MAX_BUSES) { "Trop de minibus" }
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        val start = GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-        return if (level.queue.isEmpty()) start.copy(status = Status.WON) else start
-    }
+    /** Une reprise après que le vendeur a rangé. */
+    const val RETRY = 900
 
-    /** Ce qui bloque le minibus [busId], ou `null` s'il a la voie libre. */
-    fun blocker(
-        state: GameState,
-        busId: Int,
-    ): Blocker? {
-        val level = state.level
-        val bus = level.buses[busId]
-        val front = bus.front()
-        var x = front.x + bus.dir.dx
-        var y = front.y + bus.dir.dy
-        while (x in 0 until level.width && y in 0 until level.height) {
-            val cell = Cell(x, y)
-            if (cell in level.blocks) return Blocker.ByStall(cell)
-            val other = busAt(state, cell)
-            if (other != null) return Blocker.ByBus(other)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return null
-    }
+    /** Un raté vaut [MISS] + le numéro de l'objet touché, ou [MISS_EMPTY] dans le décor. */
+    const val MISS = 1_000
+    const val MISS_EMPTY = MISS + MAX_OBJECTS
 
-    fun canExit(
-        state: GameState,
-        busId: Int,
-    ): Boolean = state.inYard(busId) && blocker(state, busId) == null
+    fun initial(panorama: Panorama): HuntState = HuntState(panorama)
 
-    /** Minibus de la cour qui peuvent sortir maintenant. */
-    fun exitable(state: GameState): List<Int> =
-        state.level.buses.indices
-            .filter { canExit(state, it) }
-
-    fun busAt(
-        state: GameState,
-        cell: Cell,
-    ): Int? =
-        state.level.buses
-            .firstOrNull { state.inYard(it.id) && covers(it, cell) }
-            ?.id
-
-    private fun covers(
-        bus: Bus,
-        cell: Cell,
-    ): Boolean =
-        if (bus.dir.horizontal) {
-            cell.y == bus.y && cell.x >= bus.x && cell.x < bus.x + bus.len
-        } else {
-            cell.x == bus.x && cell.y >= bus.y && cell.y < bus.y + bus.len
-        }
-
-    /** Le joueur touche le minibus [busId]. */
+    /** Le joueur touche le point ([x], [y]) du panorama, avec une zone tactile de [touch] unités. */
     fun tap(
-        state: GameState,
-        busId: Int,
+        state: HuntState,
+        x: Float,
+        y: Float,
+        touch: Float,
+    ): MoveResult =
+        when (val spotted = Hit.locate(state.panorama, state.found, x, y, touch)) {
+            is Spotted.Target -> pick(state, spotted.obj)
+            is Spotted.Decoy -> if (spotted.obj in state.found) MoveResult.Known(spotted.obj) else miss(state, spotted.obj)
+            Spotted.Nothing -> miss(state, null)
+        }
+
+    /** Le joueur désigne l'objet [obj] (lecteur d'écran, ou toucher déjà localisé). */
+    fun pick(
+        state: HuntState,
+        obj: Int,
     ): MoveResult {
-        if (state.status != Status.PLAYING || busId !in state.level.buses.indices || !state.inYard(busId)) return MoveResult.Ignored
-        blocker(state, busId)?.let { return MoveResult.Blocked(busId, it) }
-        val slot = state.quay.indexOfFirst { it == null }
-        if (slot < 0) return MoveResult.Ignored
-        val events = ArrayList<MoveEvent>()
-        val quay = state.quay.toMutableList()
-        quay[slot] = Docked(busId, 0)
-        events += MoveEvent.Exited(busId, slot)
-        val yard = state.yard and (1L shl busId).inv()
-        val served = board(state.level, quay, state.served, events)
-        val next = GameState(state.level, yard, quay, served, Status.PLAYING)
-        return MoveResult.Moved(conclude(next), events)
-    }
-
-    /** Fait monter les voyageurs tant que la tête de file trouve son minibus ; renvoie le nouveau compte. */
-    private fun board(
-        level: Level,
-        quay: MutableList<Docked?>,
-        from: Int,
-        events: MutableList<MoveEvent>,
-    ): Int {
-        var served = from
-        while (served < level.queue.size) {
-            val slot = boardingSlot(level, quay, level.queue[served])
-            if (slot < 0) break
-            val docked = quay[slot] ?: break
-            val bus = level.buses[docked.busId]
-            events += MoveEvent.Boarded(served, bus.id, docked.boarded)
-            served++
-            if (docked.boarded + 1 == bus.seats) {
-                quay[slot] = null
-                events += MoveEvent.Departed(bus.id, slot)
-            } else {
-                quay[slot] = docked.copy(boarded = docked.boarded + 1)
-            }
-        }
-        return served
-    }
-
-    /** Place du minibus à quai où monte un voyageur pour [dest] : le plus rempli, puis la place la plus à gauche. */
-    fun boardingSlot(
-        level: Level,
-        quay: List<Docked?>,
-        dest: Dest,
-    ): Int {
-        var best = -1
-        var bestBoarded = -1
-        quay.forEachIndexed { i, d ->
-            if (d != null && level.buses[d.busId].dest == dest && d.boarded > bestBoarded) {
-                best = i
-                bestBoarded = d.boarded
-            }
-        }
-        return best
-    }
-
-    private fun conclude(state: GameState): GameState =
-        when {
-            state.served == state.level.queue.size -> state.copy(status = Status.WON)
-            state.freeSlots == 0 -> state.copy(status = Status.LOST, loss = LossReason.QUAY_FULL)
-            exitable(state).isEmpty() -> state.copy(status = Status.LOST, loss = LossReason.STUCK)
-            else -> state
-        }
-
-    /** Un niveau est cohérent si chaque destination a autant de voyageurs que de places. */
-    fun validate(level: Level): String? {
-        val seats = level.buses.groupBy { it.dest }.mapValues { (_, b) -> b.sumOf { it.seats } }
-        val travelers = level.queue.groupingBy { it }.eachCount()
-        val occupied = HashSet<Cell>()
-        for (bus in level.buses) {
-            for (c in bus.cells()) {
-                if (c.x !in 0 until level.width || c.y !in 0 until level.height) return "Minibus ${bus.id} hors de la cour"
-                if (c in level.blocks || !occupied.add(c)) return "Case ${c.x},${c.y} occupée deux fois"
-            }
-        }
-        return when {
-            level.buses.withIndex().any { (i, b) -> b.id != i } -> "Identifiants de minibus désordonnés"
-            seats != travelers -> "Places et voyageurs ne correspondent pas"
-            level.slots < 1 -> "Aucune place à quai"
-            else -> null
+        val panorama = state.panorama
+        if (state.status != Status.PLAYING || obj !in panorama.objects.indices) return MoveResult.Ignored
+        if (obj in state.found) return MoveResult.Known(obj)
+        val want = panorama.wantOf(obj) ?: return miss(state, obj)
+        val next = state.copy(found = state.found + obj)
+        return if (next.left == 0) {
+            MoveResult.Won(obj, want, next.copy(status = Status.WON))
+        } else {
+            MoveResult.Found(obj, want, next.done(want), next)
         }
     }
+
+    /** Un raté, sur l'objet [decoy] ou dans le décor. */
+    fun miss(
+        state: HuntState,
+        decoy: Int?,
+    ): MoveResult {
+        if (state.status != Status.PLAYING) return MoveResult.Ignored
+        val next = state.copy(misses = state.misses + 1, slips = state.slips + 1)
+        val patience = state.panorama.patience
+        return if (patience > 0 && next.slips >= patience) {
+            MoveResult.Lost(decoy, next.copy(status = Status.LOST))
+        } else {
+            MoveResult.Missed(decoy, next)
+        }
+    }
+
+    /** Reprend une chine arrêtée : la patience repart à neuf, les trouvailles restent. */
+    fun retry(state: HuntState): HuntState? = if (state.status == Status.LOST) state.copy(status = Status.PLAYING, slips = 0) else null
+
+    /** Code de sauvegarde d'un geste qui a produit [result], ou `null` s'il ne change rien. */
+    fun code(result: MoveResult): Int? =
+        when (result) {
+            is MoveResult.Found -> result.obj
+            is MoveResult.Won -> result.obj
+            is MoveResult.Missed -> MISS + (result.decoy ?: MAX_OBJECTS)
+            is MoveResult.Lost -> MISS + (result.decoy ?: MAX_OBJECTS)
+            is MoveResult.Known, MoveResult.Ignored -> null
+        }
+
+    /** Rejoue un geste codé ; renvoie le nouvel état, ou `null` s'il ne change rien. */
+    fun replay(
+        state: HuntState,
+        move: Int,
+    ): HuntState? =
+        when (move) {
+            RETRY -> retry(state)
+            in MISS..MISS_EMPTY -> stateOf(miss(state, (move - MISS).takeIf { it < MAX_OBJECTS && it in state.panorama.objects.indices }))
+            else -> stateOf(pick(state, move))
+        }
+
+    /** Un code de geste plausible (pour relire une sauvegarde). */
+    fun isMove(move: Int): Boolean = move in 0 until MAX_OBJECTS || move == RETRY || move in MISS..MISS_EMPTY
+
+    /** Nouvel état après un geste, s'il en produit un. */
+    fun stateOf(result: MoveResult): HuntState? =
+        when (result) {
+            is MoveResult.Found -> result.state
+            is MoveResult.Won -> result.state
+            is MoveResult.Missed -> result.state
+            is MoveResult.Lost -> result.state
+            is MoveResult.Known, MoveResult.Ignored -> null
+        }
 }
