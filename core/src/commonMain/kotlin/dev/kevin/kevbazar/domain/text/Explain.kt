@@ -24,7 +24,7 @@ object Explain {
     ): String {
         val kind = p.objects[obj].kind
         if (!complete) return "Un sur deux ! ${kind.capital} ${if (kind.plural) "vont" else "va"} par paire : cherche l'autre."
-        return CHEERS[obj % CHEERS.size].format(kind.the)
+        return CHEERS[obj % CHEERS.size].replace("%s", kind.the)
     }
 
     fun missed(
