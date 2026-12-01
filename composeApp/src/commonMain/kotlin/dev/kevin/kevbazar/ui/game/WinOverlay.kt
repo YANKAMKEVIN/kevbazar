@@ -50,8 +50,8 @@ import dev.kevin.kevbazar.resources.win_praise_2
 import dev.kevin.kevbazar.resources.win_praise_3
 import dev.kevin.kevbazar.resources.win_unlock
 import dev.kevin.kevbazar.ui.components.AppButton
+import dev.kevin.kevbazar.ui.components.BazarIcons
 import dev.kevin.kevbazar.ui.components.ButtonStyle
-import dev.kevin.kevbazar.ui.components.GareIcons
 import dev.kevin.kevbazar.ui.components.LocalAnimated
 import dev.kevin.kevbazar.ui.components.MAX_STARS
 import dev.kevin.kevbazar.ui.components.Mascot
@@ -62,17 +62,18 @@ import dev.kevin.kevbazar.ui.components.ProgressPill
 import dev.kevin.kevbazar.ui.text.label
 import dev.kevin.kevbazar.ui.text.stageName
 import dev.kevin.kevbazar.ui.text.victoryTitle
+import dev.kevin.kevbazar.ui.theme.BazarColors
+import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
-import dev.kevin.kevbazar.ui.theme.GareColors
-import dev.kevin.kevbazar.ui.theme.GareTheme
 import dev.kevin.kevbazar.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Zémi,
- * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
+ * Victoire. Le bouton « marché suivant » est là tout de suite, sous le pouce : la fête (titre,
+ * Babou, étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre. Le
+ * bilan dit en une phrase comment s'est passée la chine.
  */
 @Composable
 fun WinOverlay(
@@ -111,13 +112,14 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    GareTheme.type.display,
-                    GareColors.Ink,
+                    BazarTheme.type.display,
+                    BazarColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(BazarColors.White, BazarColors.Gold)),
                     outlineWidth = Dimens.titleOutline,
                 )
-                Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
+                val mood = if (overlay.stars == MAX_STARS) Mood.PROUD else Mood.CHEER
+                Mascot(mood, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
                 Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
             }
@@ -167,9 +169,9 @@ private fun Stars(
                 }
             }
             Icon(
-                GareIcons.Star,
+                BazarIcons.Star,
                 contentDescription = null,
-                tint = if (lit) GareColors.Sun else GareColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) BazarColors.Gold else BazarColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -182,9 +184,15 @@ private fun Stars(
 
 private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimens.starBig * SIDE_STAR
 
-/** Ce que la victoire rapporte : la phrase sur la performance, puis la prochaine récompense, toujours visible. */
+/** Le verdict, la phrase sur la performance, puis la prochaine récompense, toujours visible. */
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
+    Text(
+        overlay.verdict,
+        style = BazarTheme.type.body,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().testTag("verdict"),
+    )
     Text(
         stringResource(
             when (overlay.stars) {
@@ -193,7 +201,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 else -> Res.string.win_praise_1
             },
         ),
-        style = GareTheme.type.bodyStrong,
+        style = BazarTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -201,7 +209,7 @@ private fun Rewards(overlay: Overlay.Won) {
         overlay.chest >= 0 ->
             Text(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = GareTheme.type.body,
+                style = BazarTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
@@ -209,7 +217,7 @@ private fun Rewards(overlay: Overlay.Won) {
             ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = GareTheme.type.label,
+                style = BazarTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -218,7 +226,7 @@ private fun Rewards(overlay: Overlay.Won) {
     overlay.unlocks?.let {
         Text(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = GareTheme.type.body,
+            style = BazarTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -226,7 +234,7 @@ private fun Rewards(overlay: Overlay.Won) {
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = GareTheme.type.body,
+            style = BazarTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )

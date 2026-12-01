@@ -20,16 +20,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevbazar.domain.model.LossReason
 import dev.kevin.kevbazar.game.GameEvent
 import dev.kevin.kevbazar.game.Overlay
 import dev.kevin.kevbazar.resources.Res
-import dev.kevin.kevbazar.resources.lost_quay_text
-import dev.kevin.kevbazar.resources.lost_quay_title
 import dev.kevin.kevbazar.resources.lost_restart
-import dev.kevin.kevbazar.resources.lost_stuck_text
-import dev.kevin.kevbazar.resources.lost_stuck_title
-import dev.kevin.kevbazar.resources.lost_undo
+import dev.kevin.kevbazar.resources.lost_retry
+import dev.kevin.kevbazar.resources.lost_title
 import dev.kevin.kevbazar.resources.pause_home
 import dev.kevin.kevbazar.resources.pause_restart
 import dev.kevin.kevbazar.resources.pause_resume
@@ -40,13 +36,13 @@ import dev.kevin.kevbazar.ui.components.ButtonStyle
 import dev.kevin.kevbazar.ui.components.Mascot
 import dev.kevin.kevbazar.ui.components.Mood
 import dev.kevin.kevbazar.ui.components.Panel
+import dev.kevin.kevbazar.ui.theme.BazarColors
+import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
-import dev.kevin.kevbazar.ui.theme.GareColors
-import dev.kevin.kevbazar.ui.theme.GareTheme
 import dev.kevin.kevbazar.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
+/** Voile sombre qui arrête les touchers : le marché reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -56,7 +52,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(BazarColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +71,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = BazarTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = BazarTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -108,16 +104,15 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Le vendeur range : court, expliqué, sans punition. Babou dit pourquoi (trop de touchers au hasard) ;
+ * un toucher reprend la chine avec une patience neuve, les trouvailles gardées.
  */
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
-    canUndo: Boolean,
+    canRetry: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -130,22 +125,22 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(Res.string.lost_title),
+                    style = BazarTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    overlay.reason,
+                    style = BazarTheme.type.body,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s).testTag("echec-raison"),
                 )
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (canUndo) {
+                    if (canRetry) {
                         AppButton(
-                            stringResource(Res.string.lost_undo),
-                            { onEvent(GameEvent.UndoClicked) },
+                            stringResource(Res.string.lost_retry),
+                            { onEvent(GameEvent.RetryClicked) },
                             Modifier.fillMaxWidth().testTag("annuler-dernier"),
                             ButtonStyle.PRIMARY,
                         )
@@ -154,7 +149,8 @@ fun LostOverlay(
                         stringResource(Res.string.lost_restart),
                         { onEvent(GameEvent.RestartClicked) },
                         Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canUndo) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
+                        if (canRetry) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
+                        small = canRetry,
                     )
                 }
             }

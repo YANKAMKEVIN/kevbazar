@@ -1,112 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Grand\nbazar</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre le marché %1$d</string>
+    <string name="home_daily_locked">Marché du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Marché du jour fini</string>
+    <string name="home_daily_pitch">Une chine par jour, la même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d marché</item>
+        <item quantity="other">Coffre dans %1$d marchés</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Les six marchés -->
+    <string name="market_fruits">Marché aux fruits</string>
+    <string name="market_tissus">Marché aux tissus</string>
+    <string name="market_epices">Souk aux épices</string>
+    <string name="market_artisans">Allée des artisans</string>
+    <string name="market_brocante">Grande brocante</string>
+    <string name="market_nuit">Marché de nuit</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_daily">Marché du jour</string>
+    <string name="game_hard">Chine corsée</string>
+    <string name="game_beyond">Au-delà des six marchés</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <string name="game_market">Le marché : glisse pour te promener, pince pour zoomer, touche un objet pour le prendre</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Encore %1$d étoile possible</item>
+        <item quantity="other">Encore %1$d étoiles possibles</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_restart">Recommencer</string>
 
-    <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %2$d sur %3$d</string>
+    <string name="want_done">%1$s, trouvé</string>
+    <string name="heat_0">Froid</string>
+    <string name="heat_1">Tiède</string>
+    <string name="heat_2">Chaud</string>
+    <string name="heat_3">Brûlant</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">Touche la mangue sur l’étal : elle file dans ton panier.</string>
+    <string name="lesson_scroll">Le marché est plus large que l’écran : glisse du doigt pour te promener.</string>
+    <string name="lesson_zoom">Pince l’écran pour zoomer : la clé se cache derrière une cagette.</string>
+    <string name="lesson_hint">Perdu ? Touche Indice : Babou flaire l’objet et change de couleur quand tu t’en approches.</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_silhouette">les objets en ombre chinoise</string>
+    <string name="feature_pairs">les objets à trouver par paires</string>
+    <string name="feature_riddle">les énigmes écrites</string>
+    <string name="feature_camouflage">les objets camouflés aux couleurs des étals</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta chine est gardée, objet par objet.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
+    <string name="win_title_0">Panier plein !</string>
+    <string name="win_title_1">Belle chine !</string>
+    <string name="win_title_2">L’œil de Babou !</string>
+    <string name="win_title_3">Rien ne t’échappe !</string>
+    <string name="win_title_4">Affaire conclue !</string>
+    <string name="win_title_5">Roi du bazar !</string>
+    <string name="win_title_6">Tout est trouvé !</string>
+    <string name="win_title_7">Chineur d’or !</string>
+    <string name="win_praise_3">Sans indice ni reprise : un œil parfait.</string>
+    <string name="win_praise_2">Tout trouvé, presque sans aide : bien vu.</string>
+    <string name="win_praise_1">Tout trouvé, avec un coup de pouce de Babou.</string>
+    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton album.</string>
+    <string name="win_unlock">Au prochain marché : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
+    <string name="lost_title">Le vendeur range !</string>
+    <string name="lost_retry">Reprendre la chine</string>
     <string name="lost_restart">Recommencer</string>
 
     <!-- Réglages -->
@@ -115,18 +96,18 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Trouve dans le marché les objets de ta liste, en bas de l’écran, et touche-les.</string>
+    <string name="how_2">Glisse pour te promener, pince pour zoomer. Certains objets se cachent derrière les passants ou les sacs.</string>
+    <string name="how_3">Une case peut montrer l’objet, son ombre seule, ou une énigme. Touche-la pour que Babou la lise.</string>
+    <string name="how_4">Trop de touchers au hasard et le vendeur range : tu reprends, tes trouvailles restent. L’indice est gratuit.</string>
+    <string name="settings_fair">Ici, pas de pub, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
+    <!-- Album -->
+    <string name="album_title">Album des marchés</string>
+    <string name="album_progress">%1$d / %2$d chines</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
@@ -135,7 +116,7 @@
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d chine gagnée au-delà des six marchés.</item>
+        <item quantity="other">Et %1$d chines gagnées au-delà des six marchés.</item>
     </plurals>
 </resources>

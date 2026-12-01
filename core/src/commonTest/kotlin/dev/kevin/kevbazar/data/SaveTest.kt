@@ -23,7 +23,7 @@ class SaveTest {
         Progress(
             level = 4,
             stars = listOf(3, 2, 1),
-            run = SavedRun(listOf(2, 0), undos = 1, hints = 2),
+            run = SavedRun(listOf(2, 0), retries = 1, hints = 2),
             daily = DailyProgress(runDay = 20_800, run = SavedRun(listOf(5)), lastWin = 20_799, streak = 4, bestStreak = 9),
             settings = GameSettings(music = 0.0, sfx = 0.5, haptics = false),
             writes = 12,
@@ -51,7 +51,7 @@ class SaveTest {
         val p =
             ProgressFormat.sanitize(
                 parse(
-                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5],"undos":-4},"daily":7,""" +
+                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",5000,2.5],"retries":-4},"daily":7,""" +
                         """"settings":{"music":3,"sfx":"fort","haptics":"oui"},"writes":-1}""",
                 ),
             )
@@ -76,8 +76,9 @@ class SaveTest {
     @Test
     fun `une partie en cours vide ou trop longue est ignoree`() {
         assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[]}}""")).run)
-        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(80) { 1 }.joinToString(",")}]}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(500) { 1 }.joinToString(",")}]}}""")).run)
         assertNull(ProgressFormat.sanitize(parse("""{"run":[1,2]}""")).run)
+        assertEquals(SavedRun(hints = 2), ProgressFormat.sanitize(parse("""{"run":{"hints":2}}""")).run)
     }
 
     @Test

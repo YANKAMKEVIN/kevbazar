@@ -1,15 +1,29 @@
 package dev.kevin.kevbazar.domain.campaign
 
+import dev.kevin.kevbazar.domain.generator.BazaarGenerator
 import dev.kevin.kevbazar.domain.generator.GenParams
-import dev.kevin.kevbazar.domain.generator.LevelGenerator
-import dev.kevin.kevbazar.domain.model.Level
+import dev.kevin.kevbazar.domain.model.Market
+import dev.kevin.kevbazar.domain.model.Panorama
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** Le marché du jour : un par jour, le même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    /** Réglages du jour : un marché qui tourne, une liste bien garnie, toutes les nouveautés. */
+    fun params(day: Long): GenParams =
+        GenParams(
+            market = Market.entries[(day % Market.entries.size).toInt()],
+            width = 250f,
+            wants = 6,
+            silhouettes = 1,
+            riddles = 1,
+            pairs = 1,
+            masked = 3,
+            decoys = 4,
+            crowd = 0.9f,
+            patience = 6,
+            camouflage = day % 2 == 0L,
+        )
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun level(day: Long): Panorama = BazaarGenerator.generate(params(day), DAY_SEED + day)
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(

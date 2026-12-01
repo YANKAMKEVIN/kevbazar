@@ -1,165 +1,145 @@
 package dev.kevin.kevbazar.domain.session
 
-import dev.kevin.kevbazar.domain.model.Blocker
-import dev.kevin.kevbazar.domain.model.Dest
-import dev.kevin.kevbazar.domain.model.GameState
-import dev.kevin.kevbazar.domain.model.Level
+import dev.kevin.kevbazar.domain.model.Circle
+import dev.kevin.kevbazar.domain.model.HuntState
 import dev.kevin.kevbazar.domain.model.MoveResult
+import dev.kevin.kevbazar.domain.model.Panorama
 import dev.kevin.kevbazar.domain.model.Status
 import dev.kevin.kevbazar.domain.rules.Rules
-import dev.kevin.kevbazar.domain.solver.Solver
-import dev.kevin.kevbazar.domain.solver.Verdict
+import dev.kevin.kevbazar.domain.text.Explain
 
-/** Pourquoi l'indice propose ce minibus. */
-enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
+/** Les marches de l'indice du caméléon : d'abord où l'on range ce genre d'objet, puis la zone. */
+enum class HintStep { WHERE, ZONE }
 
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
+/**
+ * Un indice : il explique le raisonnement ; [focus] est l'objet que Babou a flairé (il se colore
+ * quand la vue s'en approche), [zone] le cercle de la seconde marche.
+ */
+data class Hint(
+    val step: HintStep,
+    val text: String,
+    val focus: Int,
+    val zone: Circle? = null,
+)
 
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
-}
-
-/** Un indice qui s'explique. */
-sealed interface Hint {
-    data class Play(
-        val busId: Int,
-        val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
-    ) : Hint
-
-    /** La partie n'est plus gagnable : il faut revenir en arrière. */
-    data object Undo : Hint
-
-    /** Recherche trop longue : pas d'indice sûr. */
-    data object None : Hint
-}
-
-/** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
+/** Chine en cours, telle qu'on la sauvegarde : les gestes joués et l'aide utilisée. */
 data class SavedRun(
     val moves: List<Int> = emptyList(),
-    val undos: Int = 0,
+    val retries: Int = 0,
     val hints: Int = 0,
 )
 
-/**
- * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après
- * un échec), indices et décompte de l'aide utilisée pour les étoiles.
- */
+/** Une chine : état courant, gestes joués (pour la sauvegarde), reprises, indices et étoiles. */
 class GameSession(
-    val level: Level,
+    val panorama: Panorama,
     saved: SavedRun = SavedRun(),
 ) {
-    private val history = ArrayList<GameState>()
     private val played = ArrayList<Int>()
 
-    var state: GameState = Rules.initial(level)
+    var state: HuntState = Rules.initial(panorama)
         private set
 
-    var undos: Int = saved.undos
+    var retries: Int = saved.retries
         private set
 
     var hints: Int = saved.hints
         private set
 
+    private var lastHint: Hint? = null
+
     val moves: List<Int> get() = played.toList()
 
-    val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
+    val canRetry: Boolean get() = state.status == Status.LOST
 
     init {
-        // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
-        for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+        // Une sauvegarde abîmée s'arrête au premier geste sans effet : la chine reste jouable.
+        for (move in saved.moves) {
+            val next = Rules.replay(state, move) ?: break
+            played += move
+            state = next
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
-        if (result is MoveResult.Moved) {
-            history += state
-            played += busId
-            state = result.state
-        }
+    private fun record(result: MoveResult): MoveResult {
+        val code = Rules.code(result) ?: return result
+        played += code
+        state = checkNotNull(Rules.stateOf(result))
+        if (lastHint?.focus in state.found) lastHint = null
         return result
     }
 
-    fun undo(): Boolean {
-        if (!canUndo) return false
-        state = history.removeAt(history.lastIndex)
-        played.removeAt(played.lastIndex)
-        undos++
+    /** Touche le point (x, y) du panorama avec une zone tactile de [touch] unités. */
+    fun tap(
+        x: Float,
+        y: Float,
+        touch: Float,
+    ): MoveResult = record(Rules.tap(state, x, y, touch))
+
+    /** Désigne l'objet [obj] directement (lecteur d'écran). */
+    fun pick(obj: Int): MoveResult = record(Rules.pick(state, obj))
+
+    /** Reprend après que le vendeur a rangé : la patience repart, les trouvailles restent. */
+    fun retry(): Boolean {
+        val next = Rules.retry(state) ?: return false
+        state = next
+        played += Rules.RETRY
+        retries++
         return true
     }
 
     fun restart() {
-        history.clear()
         played.clear()
-        state = Rules.initial(level)
-        undos = 0
+        state = Rules.initial(panorama)
+        retries = 0
         hints = 0
+        lastHint = null
     }
 
-    fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
+    fun snapshot(): SavedRun = SavedRun(moves, retries, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
-        }
-
-    /** Compte un indice demandé (il coûte une étoile). */
-    fun useHint() {
+    /**
+     * Demande un indice (il coûte des étoiles). Babou flaire l'objet restant le plus proche de la vue
+     * ([viewX], [viewY]) ; redemandé sur le même objet, l'indice se resserre en une zone.
+     */
+    fun hint(
+        viewX: Float = 0f,
+        viewY: Float = 0f,
+    ): Hint? {
+        if (state.status != Status.PLAYING) return null
+        val previous = lastHint
+        val hint =
+            if (previous != null && previous.focus !in state.found) {
+                Hint(HintStep.ZONE, Explain.ZONE, previous.focus, Zone.around(panorama, panorama.objects[previous.focus].box))
+            } else {
+                val focus = nearest(viewX, viewY)
+                Hint(HintStep.WHERE, Explain.where(panorama, focus), focus)
+            }
         hints++
+        lastHint = hint
+        return hint
     }
 
-    /** Demande un indice sur la position actuelle. */
-    fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
-        useHint()
-        return hintFor(state, budget)
-    }
+    private fun nearest(
+        x: Float,
+        y: Float,
+    ): Int =
+        panorama.targets
+            .filter { it !in state.found }
+            .minBy {
+                val b = panorama.objects[it].box
+                (b.x - x) * (b.x - x) + (b.y - y) * (b.y - y)
+            }
 
-    /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
+    /** Étoiles d'une victoire : 3 sans aide ni reprise et au plus [CALM] ratés, 2 sans indice, 1 sinon. */
     fun stars(): Int =
         when {
-            hints == 0 && undos == 0 -> 3
+            hints == 0 && retries == 0 && state.misses <= CALM -> 3
             hints == 0 -> 2
             else -> 1
         }
 
     companion object {
-        /** Indice pour la position [state] : calcul pur, utilisable hors du fil principal. */
-        fun hintFor(
-            state: GameState,
-            budget: Int = Solver.DEFAULT_BUDGET,
-        ): Hint {
-            val solution = Solver.solve(state, budget)
-            return when (solution.verdict) {
-                Verdict.DEAD -> Hint.Undo
-                Verdict.UNKNOWN -> Hint.None
-                Verdict.WINNABLE -> solution.moves.firstOrNull()?.let { explain(state, it) } ?: Hint.None
-            }
-        }
-
-        private fun explain(
-            state: GameState,
-            busId: Int,
-        ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
-        }
+        /** Ratés tolérés pour garder les trois étoiles. */
+        const val CALM = 2
     }
 }

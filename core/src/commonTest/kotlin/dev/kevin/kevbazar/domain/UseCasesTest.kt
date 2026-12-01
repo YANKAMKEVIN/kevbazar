@@ -26,7 +26,10 @@ class UseCasesTest {
         val save = SaveRunUseCase(repo)
         assertTrue(save(SavedRun(listOf(1, 2))))
         assertEquals(SavedRun(listOf(1, 2)), progress.run)
-        save(SavedRun(emptyList(), undos = 3))
+        // Des indices demandés sans geste joué sont gardés : ils coûtent une étoile.
+        save(SavedRun(emptyList(), hints = 1))
+        assertEquals(SavedRun(hints = 1), progress.run)
+        save(SavedRun())
         assertNull(progress.run)
         save(SavedRun(listOf(1)))
         save(null)

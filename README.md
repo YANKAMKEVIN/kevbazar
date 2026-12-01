@@ -1,8 +1,11 @@
 # Grand bazar (kevbazar)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Jeu d'objets cachés dans de grands marchés d'Afrique de l'Ouest et centrale, dessinés en code. Le
+panorama défile sous le doigt et se zoome en pinçant ; en bas de l'écran, la liste à trouver en
+pictogrammes. Les objets se cachent derrière un passant, un sac de jute ou une cagette, se fondent
+dans les couleurs d'un étal ; certaines lignes ne montrent que leur ombre, d'autres demandent deux
+exemplaires, d'autres encore sont une énigme écrite. Babou, le caméléon chineur, aide en changeant
+de couleur à mesure qu'on s'approche de l'objet qu'il a flairé.
 
 « Grand bazar » est un nom de travail : le nom public et l'icône restent à choisir.
 
@@ -13,16 +16,20 @@ l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute
 Le genre est dominé par des jeux bien faits mais plombés par la publicité. Celui-ci est aussi soigné
 et plus juste :
 
-- aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- aucune publicité, pas de vies, pas d'attente, pas de compte, pas de connexion ;
+- le toucher est tolérant : une zone d'au moins 44 dp au zoom courant, et un toucher précis sur un
+  leurre voisin compte pour le leurre, jamais pour un objet d'à côté ;
+- l'indice est gratuit et sans limite : Babou dit d'abord de quel côté chercher, puis entoure une zone,
+  sans jamais toucher à ta place ;
+- toucher au hasard finit par faire ranger le vendeur, mais la reprise est immédiate et garde les
+  trouvailles ;
+- la couleur n'est jamais seule : la chaleur de Babou se dit aussi en ondes et en un mot, et la palette
+  est vérifiée pour les trois daltonismes.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Contenu : 60 marchés en 6 lieux (aux fruits, aux tissus, souk aux épices, allée des artisans, grande
+brocante, marché de nuit), les 4 premiers apprennent un geste chacun (toucher, défiler, zoomer, l'indice) ;
+des marchés sans fin ensuite, un coffre et un tampon toutes les 10 chines, des nouveautés annoncées à
+l'avance (ombres, paires, énigmes, camouflage), et un marché du jour qui fait grandir une série.
 
 ## Architecture
 
@@ -32,20 +39,23 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : catalogue, générateur de panoramas, contrôle d'équité, toucher tolérant, indice, campagne, sauvegarde, vue, scène animée, déroulé d'une chine |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
-Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
-en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Les règles ne connaissent ni l'écran ni l'horloge. La vue du panorama (défilement, zoom, zone tactile)
+et la scène animée (`core/scene`) sont en Kotlin pur : l'écran lit la frise à chaque image et ne
+redessine que pendant une animation ou un geste. Chaque panorama est généré de façon reproductible
+(`Mulberry32`) puis contrôlé dans les tests : chaque objet demandé est visible au moins à 45 %, assez
+loin des autres pour que deux zones tactiles ne se recouvrent jamais, et aucun leurre n'est du genre
+d'un objet demandé (la liste ne ment jamais).
 
 ## Commandes
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, générateur, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
