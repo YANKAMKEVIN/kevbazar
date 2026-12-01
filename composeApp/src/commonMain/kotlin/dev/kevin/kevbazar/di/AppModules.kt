@@ -25,7 +25,6 @@ import dev.kevin.kevbazar.presentation.navigation.AppNavigator
 import dev.kevin.kevbazar.presentation.settings.SettingsViewModel
 import dev.kevin.kevbazar.scene.Timing
 import dev.kevin.kit.ui.PlatformServices
-import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -81,7 +80,6 @@ val presentationModule: Module =
                 feedback = get<GameFeedback>(),
                 timing = if (get<AppConfig>().fast) Timing.INSTANT else Timing(),
                 clock = clock::now,
-                solver = Dispatchers.Default,
             )
         }
         viewModel { HomeViewModel(get(), get(), get(), get()) }

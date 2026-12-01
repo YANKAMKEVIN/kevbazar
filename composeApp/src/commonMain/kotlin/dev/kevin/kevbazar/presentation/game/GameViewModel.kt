@@ -2,6 +2,7 @@ package dev.kevin.kevbazar.presentation.game
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kevin.kevbazar.domain.model.Panorama
 import dev.kevin.kevbazar.game.GameController
 import dev.kevin.kevbazar.game.GameDeps
 import dev.kevin.kevbazar.game.GameEvent
@@ -12,7 +13,7 @@ import dev.kevin.kevbazar.presentation.GameClock
 import dev.kevin.kevbazar.presentation.feedback.GameFeedback
 import dev.kevin.kevbazar.presentation.navigation.AppNavigator
 import dev.kevin.kevbazar.presentation.navigation.Route
-import dev.kevin.kevbazar.scene.BoardScene
+import dev.kevin.kevbazar.scene.BazaarScene
 import kotlinx.coroutines.flow.StateFlow
 
 /** Une partie à l'écran : le déroulé vit dans [GameController] (Kotlin pur), ici la navigation. */
@@ -27,7 +28,9 @@ class GameViewModel(
 
     val state: StateFlow<GameUiState> = controller.state
 
-    val scene: BoardScene get() = controller.scene
+    val scene: BazaarScene get() = controller.scene
+
+    val panorama: Panorama get() = controller.panorama
 
     fun now(): Long = clock.now()
 

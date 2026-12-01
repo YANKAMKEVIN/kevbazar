@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.kevin.kevbazar.domain.campaign.Campaign
+import dev.kevin.kevbazar.domain.campaign.Lesson
 import dev.kevin.kevbazar.domain.model.Status
 import dev.kevin.kevbazar.game.GameEvent
 import dev.kevin.kevbazar.game.GameMode
@@ -35,33 +36,32 @@ import dev.kevin.kevbazar.resources.game_daily
 import dev.kevin.kevbazar.resources.game_hard
 import dev.kevin.kevbazar.resources.game_level
 import dev.kevin.kevbazar.resources.game_pause
-import dev.kevin.kevbazar.resources.game_remaining
-import dev.kevin.kevbazar.resources.game_remaining_short
+import dev.kevin.kevbazar.resources.game_stars_left
 import dev.kevin.kevbazar.resources.tool_hint
 import dev.kevin.kevbazar.resources.tool_restart
-import dev.kevin.kevbazar.resources.tool_undo
-import dev.kevin.kevbazar.ui.components.GareIcons
+import dev.kevin.kevbazar.scene.Viewport
+import dev.kevin.kevbazar.ui.components.BazarIcons
 import dev.kevin.kevbazar.ui.components.RoundIconButton
+import dev.kevin.kevbazar.ui.components.StarRow
 import dev.kevin.kevbazar.ui.components.pulse
 import dev.kevin.kevbazar.ui.text.stageName
+import dev.kevin.kevbazar.ui.theme.BazarColors
+import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
-import dev.kevin.kevbazar.ui.theme.GareColors
-import dev.kevin.kevbazar.ui.theme.GareTheme
 import dev.kevin.kevbazar.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/** Barre du haut : pause à gauche, le marché et son quartier au centre, les étoiles encore possibles à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
-    val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+    val starsLabel = pluralStringResource(Res.plurals.game_stars_left, state.stars, state.stars)
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            BazarIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,47 +71,45 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = BazarTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
-                        if (Campaign.isHard(mode.number)) {
-                            stringResource(Res.string.game_hard)
-                        } else if (mode.number > Campaign.LEVELS) {
-                            stringResource(Res.string.game_beyond)
-                        } else {
-                            stringResource(stageName(Campaign.stage(mode.number)))
+                        when {
+                            Campaign.isHard(mode.number) -> stringResource(Res.string.game_hard)
+                            mode.number > Campaign.LEVELS -> stringResource(Res.string.game_beyond)
+                            else -> stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = BazarTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = BazarTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
         }
-        Column(
+        StarRow(
+            state.stars,
             Modifier
                 .align(Alignment.CenterEnd)
                 .clip(CircleShape)
-                .background(GareColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                .clearAndSetSemantics { contentDescription = remainingLabel },
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
-        }
+                .background(BazarColors.Paper)
+                .padding(horizontal = Spacing.s, vertical = Spacing.xs)
+                .semantics { contentDescription = starsLabel }
+                .testTag("etoiles"),
+            size = Dimens.starSmall,
+        )
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, indice, recommencer. */
+/** Les deux outils, gratuits et sans limite : l'indice et recommencer la chine depuis le début. */
 @Composable
 fun GameToolBar(
     state: GameUiState,
+    view: Viewport?,
     onEvent: (GameEvent) -> Unit,
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
@@ -121,20 +119,19 @@ fun GameToolBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
-            stringResource(Res.string.tool_undo),
-            "annuler",
-            enabled = state.canUndo,
-            urgent = state.deadEnd && state.canUndo,
-        ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+            BazarIcons.Hint,
+            stringResource(Res.string.tool_hint),
+            "indice",
+            enabled = playing,
+            urgent = playing && state.lesson == Lesson.HINT && state.hint == null,
+        ) { onEvent(GameEvent.HintClicked(view?.centerX ?: 0f, view?.centerY ?: 0f)) }
+        Tool(BazarIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canRestart) {
             onEvent(GameEvent.RestartClicked)
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (impasse : il faut annuler). */
+/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en or (la leçon de l'indice). */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -156,7 +153,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) BazarColors.Gold else BazarColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,7 +162,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = BazarTheme.type.label.copy(color = if (enabled) BazarColors.Ink else BazarColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

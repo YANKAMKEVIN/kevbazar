@@ -25,12 +25,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import dev.kevin.kevbazar.ui.theme.BazarColors
+import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
-import dev.kevin.kevbazar.ui.theme.GareColors
-import dev.kevin.kevbazar.ui.theme.GareTheme
 import dev.kevin.kevbazar.ui.theme.Spacing
 
-/** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */
+/** Les trois rangs de bouton : l’action (indigo, une seule par écran), le secondaire, le discret. */
 enum class ButtonStyle { PRIMARY, SECONDARY, GHOST }
 
 /**
@@ -52,14 +52,14 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
     val lip =
         when (style) {
-            ButtonStyle.PRIMARY -> GareColors.ActionDeep
-            ButtonStyle.SECONDARY -> GareColors.SandLine
+            ButtonStyle.PRIMARY -> BazarColors.ActionDeep
+            ButtonStyle.SECONDARY -> BazarColors.Line
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
         when (style) {
-            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(GareColors.ActionLight, GareColors.Action))
-            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(GareColors.Paper, GareColors.Paper))
+            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(BazarColors.ActionLight, BazarColors.Action))
+            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(BazarColors.Paper, BazarColors.Paper))
             ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
         }
     val height = if (small) Dimens.buttonHeightSmall else Dimens.buttonHeight
@@ -78,17 +78,17 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, GareColors.SandLine, CircleShape) else Modifier)
+                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, BazarColors.Line, CircleShape) else Modifier)
                 .defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         if (style == ButtonStyle.PRIMARY) {
-            OutlinedText(text, GareTheme.type.button, GareColors.ActionDeep, maxLines = 1)
+            OutlinedText(text, BazarTheme.type.button, BazarColors.ActionDeep, maxLines = 1)
         } else {
             Text(
                 text,
-                style = GareTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) GareColors.InkSoft else GareColors.Ink),
+                style = BazarTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) BazarColors.InkSoft else BazarColors.Ink),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )

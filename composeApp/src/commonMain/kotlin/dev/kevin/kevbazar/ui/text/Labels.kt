@@ -1,27 +1,23 @@
 package dev.kevin.kevbazar.ui.text
 
-import androidx.compose.runtime.Composable
 import dev.kevin.kevbazar.domain.campaign.Feature
-import dev.kevin.kevbazar.domain.model.Bus
-import dev.kevin.kevbazar.domain.model.Dest
+import dev.kevin.kevbazar.domain.campaign.Lesson
+import dev.kevin.kevbazar.domain.model.Market
 import dev.kevin.kevbazar.resources.Res
-import dev.kevin.kevbazar.resources.bus_label
-import dev.kevin.kevbazar.resources.dest_marche
-import dev.kevin.kevbazar.resources.dest_montagne
-import dev.kevin.kevbazar.resources.dest_plage
-import dev.kevin.kevbazar.resources.dest_port
-import dev.kevin.kevbazar.resources.dest_stade
-import dev.kevin.kevbazar.resources.dest_village
-import dev.kevin.kevbazar.resources.dest_ville
-import dev.kevin.kevbazar.resources.feature_long_bus
-import dev.kevin.kevbazar.resources.feature_mystery
-import dev.kevin.kevbazar.resources.feature_stalls
-import dev.kevin.kevbazar.resources.stage_0
-import dev.kevin.kevbazar.resources.stage_1
-import dev.kevin.kevbazar.resources.stage_2
-import dev.kevin.kevbazar.resources.stage_3
-import dev.kevin.kevbazar.resources.stage_4
-import dev.kevin.kevbazar.resources.stage_5
+import dev.kevin.kevbazar.resources.feature_camouflage
+import dev.kevin.kevbazar.resources.feature_pairs
+import dev.kevin.kevbazar.resources.feature_riddle
+import dev.kevin.kevbazar.resources.feature_silhouette
+import dev.kevin.kevbazar.resources.lesson_hint
+import dev.kevin.kevbazar.resources.lesson_scroll
+import dev.kevin.kevbazar.resources.lesson_tap
+import dev.kevin.kevbazar.resources.lesson_zoom
+import dev.kevin.kevbazar.resources.market_artisans
+import dev.kevin.kevbazar.resources.market_brocante
+import dev.kevin.kevbazar.resources.market_epices
+import dev.kevin.kevbazar.resources.market_fruits
+import dev.kevin.kevbazar.resources.market_nuit
+import dev.kevin.kevbazar.resources.market_tissus
 import dev.kevin.kevbazar.resources.win_title_0
 import dev.kevin.kevbazar.resources.win_title_1
 import dev.kevin.kevbazar.resources.win_title_2
@@ -31,47 +27,43 @@ import dev.kevin.kevbazar.resources.win_title_5
 import dev.kevin.kevbazar.resources.win_title_6
 import dev.kevin.kevbazar.resources.win_title_7
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
-/** Nom d'une destination (la couleur n'est jamais seule : pictogramme à l'écran, nom à l'oral). */
-val Dest.label: StringResource
+/** Nom d'un marché. */
+val Market.label: StringResource
     get() =
         when (this) {
-            Dest.PLAGE -> Res.string.dest_plage
-            Dest.MARCHE -> Res.string.dest_marche
-            Dest.MONTAGNE -> Res.string.dest_montagne
-            Dest.VILLAGE -> Res.string.dest_village
-            Dest.PORT -> Res.string.dest_port
-            Dest.VILLE -> Res.string.dest_ville
-            Dest.STADE -> Res.string.dest_stade
+            Market.FRUITS -> Res.string.market_fruits
+            Market.TISSUS -> Res.string.market_tissus
+            Market.EPICES -> Res.string.market_epices
+            Market.ARTISANS -> Res.string.market_artisans
+            Market.BROCANTE -> Res.string.market_brocante
+            Market.NUIT -> Res.string.market_nuit
         }
 
-/** « Minibus Plage, 4 places » pour les lecteurs d'écran. */
-@Composable
-fun busLabel(bus: Bus): String = pluralStringResource(Res.plurals.bus_label, bus.seats, stringResource(bus.dest.label), bus.seats)
+/** Nom du marché [stage] de la campagne (0 à 5). */
+fun stageName(stage: Int): StringResource = Market.entries[stage.coerceIn(0, Market.entries.size - 1)].label
 
-/** Nom d'une gare de la route. */
-fun stageName(stage: Int): StringResource =
-    when (stage) {
-        0 -> Res.string.stage_0
-        1 -> Res.string.stage_1
-        2 -> Res.string.stage_2
-        3 -> Res.string.stage_3
-        4 -> Res.string.stage_4
-        else -> Res.string.stage_5
-    }
-
-/** Nom d'une nouveauté de la route. */
+/** Nom d'une nouveauté de la campagne, annoncée à l'avance. */
 val Feature.label: StringResource
     get() =
         when (this) {
-            Feature.LONG_BUS -> Res.string.feature_long_bus
-            Feature.STALLS -> Res.string.feature_stalls
-            Feature.MYSTERY -> Res.string.feature_mystery
+            Feature.SILHOUETTE -> Res.string.feature_silhouette
+            Feature.PAIRS -> Res.string.feature_pairs
+            Feature.RIDDLE -> Res.string.feature_riddle
+            Feature.CAMOUFLAGE -> Res.string.feature_camouflage
         }
 
-/** Titres de victoire : ils tournent d'un niveau à l'autre. */
+/** Le geste qu'apprend chacun des quatre premiers marchés. */
+val Lesson.text: StringResource
+    get() =
+        when (this) {
+            Lesson.TAP -> Res.string.lesson_tap
+            Lesson.SCROLL -> Res.string.lesson_scroll
+            Lesson.ZOOM -> Res.string.lesson_zoom
+            Lesson.HINT -> Res.string.lesson_hint
+        }
+
+/** Titres de victoire : ils tournent d'un marché à l'autre. */
 fun victoryTitle(index: Int): StringResource =
     when (index) {
         0 -> Res.string.win_title_0
