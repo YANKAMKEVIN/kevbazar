@@ -75,7 +75,11 @@ object Explain {
                 Spot.TABLE -> "On range ${o.kind.the} sur les tables et les étagères des étals"
                 Spot.GROUND -> "On pose ${o.kind.the} par terre, dans l'allée"
             } + " : regarde " + side(p, o.box.x) + "."
-        if (Visibility.of(o.box, p.veils) < MASKED) parts += "Un bout seulement dépasse : regarde derrière les passants, les sacs et les pagnes."
+        if (Visibility.of(o.box, p.veils) <
+            MASKED
+        ) {
+            parts += "Un bout seulement dépasse : regarde derrière les passants, les sacs et les pagnes."
+        }
         if (p.camouflage) parts += "Ses couleurs se fondent dans l'étal : fie-toi à sa forme."
         return parts.joinToString(" ")
     }

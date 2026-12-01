@@ -43,7 +43,13 @@ internal class Layout(
     ): Box {
         val stall = stalls[rng.nextInt(stalls.size)]
         return when (kind.spot) {
-            Spot.HOOK -> Box.hanging(between(stall.left + SIDE + kind.w / 2, stall.right - SIDE - kind.w / 2), Bazaar.HOOK_Y, kind.w, kind.h)
+            Spot.HOOK ->
+                Box.hanging(
+                    between(stall.left + SIDE + kind.w / 2, stall.right - SIDE - kind.w / 2),
+                    Bazaar.HOOK_Y,
+                    kind.w,
+                    kind.h,
+                )
             Spot.TABLE -> {
                 val bottom = if (rng.next() < SHELF_SHARE) Bazaar.SHELF_Y else Bazaar.TABLE_Y
                 Box.standing(between(stall.left + SIDE + kind.w / 2, stall.right - SIDE - kind.w / 2), bottom, kind.w, kind.h)

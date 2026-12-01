@@ -109,7 +109,7 @@ internal object Tutorial {
                 listOf(Veil(VeilType.CRATE, Box.standing(24.4f, Bazaar.TABLE_Y + 1f, 10f, 8f), 0)),
             ),
             build(
-                Market.TISSUS,
+                Market.FRUITS,
                 ROW3,
                 listOf(
                     Item(Kind.PAGNE, 20f, Row.TABLE),

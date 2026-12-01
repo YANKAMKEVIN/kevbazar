@@ -35,7 +35,10 @@ object Visibility {
  * Renvoie la liste des problèmes (vide : panorama juste).
  */
 object Checker {
-    fun problems(p: Panorama): List<String> =
+    fun problems(p: Panorama): List<String> = list(p) + objects(p) + targets(p)
+
+    /** La liste : non vide, sans doublon, chaque ligne désigne 1 ou 2 objets de son genre. */
+    private fun list(p: Panorama): List<String> =
         buildList {
             if (p.wants.isEmpty()) add("liste vide")
             val wanted = p.wants.map { it.kind }
@@ -45,11 +48,22 @@ object Checker {
                 want.objects.filter { it !in p.objects.indices || p.objects[it].kind != want.kind }.forEach { add("ligne $w : objet $it") }
             }
             if (p.targets.toSet().size != p.targets.size) add("objet demandé deux fois")
+        }
+
+    /** Les objets : dans le cadre, sans chevauchement, aucun leurre du genre d'un objet demandé. */
+    private fun objects(p: Panorama): List<String> =
+        buildList {
+            val wanted = p.wants.map { it.kind }.toSet()
             p.objects.forEachIndexed { i, o ->
                 if (!p.isTarget(i) && o.kind in wanted) add("leurre $i du genre ${o.kind}")
                 if (o.box.left < 0f || o.box.right > p.width || o.box.top < 0f || o.box.bottom > Bazaar.HEIGHT) add("objet $i hors cadre")
                 for (j in 0 until i) if (o.box.overlaps(p.objects[j].box)) add("objets $j et $i se chevauchent")
             }
+        }
+
+    /** Les objets à trouver : zones tactiles séparées, assez visibles. */
+    private fun targets(p: Panorama): List<String> =
+        buildList {
             val targets = p.targets.filter { it in p.objects.indices }
             targets.forEachIndexed { k, a ->
                 val zone = p.objects[a].box.zone(Bazaar.TOUCH)

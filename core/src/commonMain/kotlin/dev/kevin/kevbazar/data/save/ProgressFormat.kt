@@ -79,7 +79,6 @@ object ProgressFormat : SaveFormat<Progress> {
         return run.takeIf { it != SavedRun() }
     }
 
-
     override fun encode(data: Progress): String =
         buildJsonObject {
             put("version", version)

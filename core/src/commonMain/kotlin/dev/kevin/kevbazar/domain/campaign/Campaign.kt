@@ -77,7 +77,7 @@ object Campaign {
             pairs = growing(number, Feature.PAIRS, MAX_PAIRS),
             riddles = growing(number, Feature.RIDDLE, MAX_RIDDLES),
             masked = (stage + step / MASK_EVERY + (if (hard) 1 else 0)).coerceAtMost(wants - 1),
-            decoys = BASE_DECOYS + stage / 2,
+            decoys = BASE_DECOYS + stage / 2 + (if (hard) 1 else 0),
             crowd = BASE_CROWD + stage * CROWD_STEP,
             patience = if (hard) HARD_PATIENCE else PATIENCE,
             camouflage = number >= Feature.CAMOUFLAGE.level && (hard || number % 2 == 1),
