@@ -10,6 +10,7 @@ import dev.kevin.kevbazar.domain.model.Status
 import dev.kevin.kevbazar.domain.session.GameSession
 import dev.kevin.kevbazar.domain.session.SavedRun
 import dev.kevin.kevbazar.domain.text.Explain
+import dev.kevin.kevbazar.domain.text.Line
 import dev.kevin.kevbazar.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevbazar.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevbazar.domain.usecase.RecordWinUseCase
@@ -114,7 +115,7 @@ class GameController(
             when (result) {
                 is MoveResult.Found -> Note(Explain.found(panorama, result.obj, result.complete), Tone.GOOD, ++stamp)
                 is MoveResult.Missed -> Note(Explain.missed(panorama, result.decoy, result.state.slipsLeft), Tone.WARN, ++stamp)
-                is MoveResult.Known -> Note(Explain.KNOWN, Tone.INFO, ++stamp)
+                is MoveResult.Known -> Note(Line.Known, Tone.INFO, ++stamp)
                 else -> null
             }
         if (result is MoveResult.Known) {

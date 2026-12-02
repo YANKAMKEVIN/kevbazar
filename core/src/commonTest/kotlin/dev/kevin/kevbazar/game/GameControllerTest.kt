@@ -13,6 +13,8 @@ import dev.kevin.kevbazar.domain.model.Status
 import dev.kevin.kevbazar.domain.rules.Rules
 import dev.kevin.kevbazar.domain.session.HintStep
 import dev.kevin.kevbazar.domain.text.Explain
+import dev.kevin.kevbazar.domain.text.Line
+import dev.kevin.kevbazar.domain.text.lang.French
 import dev.kevin.kevbazar.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevbazar.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevbazar.domain.usecase.RecordWinUseCase
@@ -116,16 +118,18 @@ class GameControllerTest {
             assertEquals(Feature.SILHOUETTE, c.state.value.upcoming)
             assertEquals(
                 "Trouve une mangue.",
-                c.state.value.wants
-                    .single()
-                    .ask,
+                French.say(
+                    c.state.value.wants
+                        .single()
+                        .ask,
+                ),
             )
             send(c, tap(c.panorama, target))
             val won = assertIs<Overlay.Won>(c.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(9, won.toChest)
             assertEquals(-1, won.chest)
-            assertEquals("Liste complète : 1 objet chiné, sans un seul raté.", won.verdict)
+            assertEquals("Liste complète : 1 objet chiné, sans un seul raté.", French.say(won.verdict))
             assertNull(c.state.value.pointAt)
             assertEquals(2, repo.progress.value.level)
             assertNull(repo.progress.value.run)
@@ -145,15 +149,17 @@ class GameControllerTest {
                     ?.tone,
             )
             assertTrue(
-                c.state.value.note!!
-                    .text
-                    .startsWith("Ça, c'est"),
+                French
+                    .say(
+                        c.state.value.note!!
+                            .line,
+                    ).startsWith("Ça, c'est"),
             )
             send(c, empty)
             assertEquals(
-                "Rien à chiner ici.",
+                Line.Missed(null, null),
                 c.state.value.note
-                    ?.text,
+                    ?.line,
             )
             assertEquals(2, c.state.value.game.misses)
             assertEquals(3, c.state.value.stars)
@@ -165,16 +171,16 @@ class GameControllerTest {
             )
             send(c, GameEvent.ObjectPicked(p.targets[0]))
             assertEquals(
-                Explain.KNOWN,
+                Line.Known,
                 c.state.value.note
-                    ?.text,
+                    ?.line,
             )
             send(c, GameEvent.WantTapped(1), GameEvent.WantTapped(99))
             assertEquals(
                 c.state.value.wants[1]
                     .ask,
                 c.state.value.note
-                    ?.text,
+                    ?.line,
             )
             assertEquals(
                 listOf(Rules.MISS + decoy(p), Rules.MISS_EMPTY, p.targets[0]),

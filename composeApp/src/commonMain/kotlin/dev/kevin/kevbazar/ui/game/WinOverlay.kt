@@ -60,6 +60,7 @@ import dev.kevin.kevbazar.ui.components.OutlinedText
 import dev.kevin.kevbazar.ui.components.Panel
 import dev.kevin.kevbazar.ui.components.ProgressPill
 import dev.kevin.kevbazar.ui.text.label
+import dev.kevin.kevbazar.ui.text.say
 import dev.kevin.kevbazar.ui.text.stageName
 import dev.kevin.kevbazar.ui.text.victoryTitle
 import dev.kevin.kevbazar.ui.theme.BazarColors
@@ -188,7 +189,7 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
     Text(
-        overlay.verdict,
+        say(overlay.verdict),
         style = BazarTheme.type.body,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().testTag("verdict"),

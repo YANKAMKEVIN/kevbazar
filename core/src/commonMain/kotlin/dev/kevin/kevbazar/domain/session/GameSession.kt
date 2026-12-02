@@ -7,6 +7,7 @@ import dev.kevin.kevbazar.domain.model.Panorama
 import dev.kevin.kevbazar.domain.model.Status
 import dev.kevin.kevbazar.domain.rules.Rules
 import dev.kevin.kevbazar.domain.text.Explain
+import dev.kevin.kevbazar.domain.text.Line
 
 /** Les marches de l'indice du caméléon : d'abord où l'on range ce genre d'objet, puis la zone. */
 enum class HintStep { WHERE, ZONE }
@@ -17,7 +18,7 @@ enum class HintStep { WHERE, ZONE }
  */
 data class Hint(
     val step: HintStep,
-    val text: String,
+    val line: Line,
     val focus: Int,
     val zone: Circle? = null,
 )
@@ -109,7 +110,7 @@ class GameSession(
         val previous = lastHint
         val hint =
             if (previous != null && previous.focus !in state.found) {
-                Hint(HintStep.ZONE, Explain.ZONE, previous.focus, Zone.around(panorama, panorama.objects[previous.focus].box))
+                Hint(HintStep.ZONE, Line.Zone, previous.focus, Zone.around(panorama, panorama.objects[previous.focus].box))
             } else {
                 val focus = nearest(viewX, viewY)
                 Hint(HintStep.WHERE, Explain.where(panorama, focus), focus)

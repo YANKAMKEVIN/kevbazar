@@ -41,6 +41,7 @@ import dev.kevin.kevbazar.scene.BazaarScene
 import dev.kevin.kevbazar.ui.components.BazarIcons
 import dev.kevin.kevbazar.ui.scene.Pen
 import dev.kevin.kevbazar.ui.scene.drawKind
+import dev.kevin.kevbazar.ui.text.say
 import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
@@ -91,9 +92,9 @@ private fun WantChip(
     val shake = with(LocalDensity.current) { Spacing.s.toPx() }
     val said =
         if (done) {
-            stringResource(Res.string.want_done, card.ask)
+            stringResource(Res.string.want_done, say(card.ask))
         } else {
-            stringResource(Res.string.want_progress, card.ask, pose.shown, card.count)
+            stringResource(Res.string.want_progress, say(card.ask), pose.shown, card.count)
         }
     val shape = RoundedCornerShape(Dimens.cardRadius / 2)
     Box(

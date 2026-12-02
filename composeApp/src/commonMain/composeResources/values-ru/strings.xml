@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить рынок %1$d</string>
+    <string name="home_daily_locked">Рынок дня — с уровня %1$d</string>
+    <string name="home_daily_done">Рынок дня пройден</string>
+    <string name="home_daily_pitch">Один поиск в день, одинаковый для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d рынок</item>
+        <item quantity="few">Сундук через %1$d рынка</item>
+        <item quantity="many">Сундук через %1$d рынков</item>
+        <item quantity="other">Сундук через %1$d рынка</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">Фруктовый рынок</string>
+    <string name="market_tissus">Рынок тканей</string>
+    <string name="market_epices">Базар пряностей</string>
+    <string name="market_artisans">Ряд ремесленников</string>
+    <string name="market_brocante">Большая барахолка</string>
+    <string name="market_nuit">Ночной рынок</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Рынок дня</string>
+    <string name="game_hard">Трудный поиск</string>
+    <string name="game_beyond">За пределами шести рынков</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_market">Рынок: проведи пальцем, чтобы гулять, сведи пальцы, чтобы приблизить, коснись предмета, чтобы взять его</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Ещё можно получить %1$d звезду</item>
+        <item quantity="few">Ещё можно получить %1$d звезды</item>
+        <item quantity="many">Ещё можно получить %1$d звёзд</item>
+        <item quantity="other">Ещё можно получить %1$d звезды</item>
+    </plurals>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %2$d из %3$d</string>
+    <string name="want_done">%1$s, найдено</string>
+    <string name="heat_0">Холодно</string>
+    <string name="heat_1">Тепло</string>
+    <string name="heat_2">Горячо</string>
+    <string name="heat_3">Обжигает</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">Коснись манго на прилавке: оно отправится в твою корзинку.</string>
+    <string name="lesson_scroll">Рынок шире экрана: проведи пальцем, чтобы прогуляться.</string>
+    <string name="lesson_zoom">Сведи пальцы, чтобы приблизить: ключ прячется за ящиком.</string>
+    <string name="lesson_hint">Потерялся? Нажми «Подсказка»: Бабу учует предмет и будет менять цвет, когда ты приближаешься.</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_silhouette">предметы в виде теней</string>
+    <string name="feature_pairs">предметы, которые ищут парами</string>
+    <string name="feature_riddle">загадки</string>
+    <string name="feature_camouflage">предметы, слившиеся по цвету с прилавками</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твой поиск сохранён, предмет за предметом.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Корзинка полна!</string>
+    <string name="win_title_1">Отличный поиск!</string>
+    <string name="win_title_2">Глаз Бабу!</string>
+    <string name="win_title_3">От тебя ничего не скроется!</string>
+    <string name="win_title_4">По рукам!</string>
+    <string name="win_title_5">Король базара!</string>
+    <string name="win_title_6">Всё найдено!</string>
+    <string name="win_title_7">Золотой охотник за находками!</string>
+    <string name="win_praise_3">Без подсказок и повторов: идеальный глаз.</string>
+    <string name="win_praise_2">Всё найдено почти без помощи: зоркий взгляд.</string>
+    <string name="win_praise_1">Всё найдено, и Бабу немного помог.</string>
+    <string name="win_chest_open">Сундук открыт! Марка «%1$s» отправляется в твой альбом.</string>
+    <string name="win_unlock">На следующем рынке: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Продавец сворачивается!</string>
+    <string name="lost_retry">Продолжить поиск</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Найди на рынке предметы из своего списка внизу экрана и коснись их.</string>
+    <string name="how_2">Проведи пальцем, чтобы гулять, сведи пальцы, чтобы приблизить. Некоторые предметы прячутся за прохожими или мешками.</string>
+    <string name="how_3">В клетке может быть сам предмет, только его тень или загадка. Коснись её, и Бабу прочтёт.</string>
+    <string name="how_4">Слишком много касаний наугад — и продавец сворачивается: ты продолжаешь, а находки остаются. Подсказки бесплатны.</string>
+    <string name="settings_fair">Здесь нет рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы стереть всё</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">Альбом рынков</string>
+    <string name="album_progress">%1$d / %2$d поисков</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Марка получена</string>
+    <string name="album_stamp_todo">Марку ещё нужно заслужить</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d поиск выигран за пределами шести рынков.</item>
+        <item quantity="few">И ещё %1$d поиска выиграно за пределами шести рынков.</item>
+        <item quantity="many">И ещё %1$d поисков выиграно за пределами шести рынков.</item>
+        <item quantity="other">И ещё %1$d поиска выиграно за пределами шести рынков.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

@@ -4,8 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -38,6 +38,7 @@ import dev.kevin.kevbazar.ui.scene.awningColor
 import dev.kevin.kevbazar.ui.scene.drawMarket
 import dev.kevin.kevbazar.ui.scene.drawPlaced
 import dev.kevin.kevbazar.ui.scene.drawVeil
+import dev.kevin.kevbazar.ui.text.say
 import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.Dimens
 import org.jetbrains.compose.resources.stringResource
@@ -90,10 +91,10 @@ fun PanoramaView(
             val b = p.objects[obj].box
             val w = maxOf(side, b.w * view.unit)
             val h = maxOf(side, b.h * view.unit)
-            val name = state.wants[checkNotNull(p.wantOf(obj))].ask
+            val name = say(state.wants[checkNotNull(p.wantOf(obj))].ask)
             Box(
                 Modifier
-                    .offset { IntOffset((view.sx(b.x) - w / 2).roundToInt(), (view.sy(b.y) - h / 2).roundToInt()) }
+                    .absoluteOffset { IntOffset((view.sx(b.x) - w / 2).roundToInt(), (view.sy(b.y) - h / 2).roundToInt()) }
                     .size(with(density) { w.toDp() }, with(density) { h.toDp() })
                     .testTag("objet-$obj")
                     .semantics {
@@ -115,7 +116,7 @@ fun PanoramaView(
                 tint = BazarColors.Ink,
                 modifier =
                     Modifier
-                        .offset {
+                        .absoluteOffset {
                             IntOffset(
                                 (view.sx(b.x) - hand * HAND_TIP_X).roundToInt(),
                                 (view.sy(b.y) - hand * HAND_TIP_Y).roundToInt(),

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">बाज़ार %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज का बाज़ार लेवल %1$d से</string>
+    <string name="home_daily_done">आज का बाज़ार पूरा</string>
+    <string name="home_daily_pitch">रोज़ एक खोज, सबके लिए एक जैसी</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d बाज़ार बाद संदूक</item>
+        <item quantity="other">%1$d बाज़ार बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">फलों का बाज़ार</string>
+    <string name="market_tissus">कपड़ों का बाज़ार</string>
+    <string name="market_epices">मसालों का बाज़ार</string>
+    <string name="market_artisans">कारीगरों की गली</string>
+    <string name="market_brocante">बड़ा कबाड़ी बाज़ार</string>
+    <string name="market_nuit">रात का बाज़ार</string>
+
+    <!-- Partie -->
+    <string name="game_level">लेवल %1$d</string>
+    <string name="game_daily">आज का बाज़ार</string>
+    <string name="game_hard">कठिन खोज</string>
+    <string name="game_beyond">छह बाज़ारों से आगे</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_market">बाज़ार: घूमने के लिए उँगली सरकाएँ, ज़ूम के लिए चुटकी लें, किसी चीज़ को उठाने के लिए छुएँ</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">अभी भी %1$d सितारा मिल सकता है</item>
+        <item quantity="other">अभी भी %1$d सितारे मिल सकते हैं</item>
+    </plurals>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर से शुरू</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %3$d में से %2$d</string>
+    <string name="want_done">%1$s, मिल गया</string>
+    <string name="heat_0">ठंडा</string>
+    <string name="heat_1">गुनगुना</string>
+    <string name="heat_2">गरम</string>
+    <string name="heat_3">बहुत गरम</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">दुकान पर रखे आम को छुएँ: वह सीधे आपकी टोकरी में चला जाएगा।</string>
+    <string name="lesson_scroll">बाज़ार स्क्रीन से चौड़ा है: घूमने के लिए उँगली सरकाएँ।</string>
+    <string name="lesson_zoom">ज़ूम करने के लिए स्क्रीन पर चुटकी लें: चाबी एक टोकरे के पीछे छिपी है।</string>
+    <string name="lesson_hint">उलझ गए? संकेत छुएँ: बाबू चीज़ को सूँघ लेता है और आपके पास जाने पर रंग बदलता है।</string>
+    <string name="upcoming">लेवल %1$d: %2$s</string>
+    <string name="feature_silhouette">परछाईं के रूप में दिखने वाली चीज़ें</string>
+    <string name="feature_pairs">जोड़ियों में ढूँढने वाली चीज़ें</string>
+    <string name="feature_riddle">लिखी हुई पहेलियाँ</string>
+    <string name="feature_camouflage">दुकानों के रंगों में छिपी चीज़ें</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">आपकी खोज सहेजी गई है, एक-एक चीज़ समेत।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">टोकरी भर गई!</string>
+    <string name="win_title_1">बढ़िया खोज!</string>
+    <string name="win_title_2">बाबू जैसी नज़र!</string>
+    <string name="win_title_3">आपसे कुछ नहीं छिपता!</string>
+    <string name="win_title_4">सौदा पक्का!</string>
+    <string name="win_title_5">बाज़ार के राजा!</string>
+    <string name="win_title_6">सब मिल गया!</string>
+    <string name="win_title_7">सुनहरे खोजी!</string>
+    <string name="win_praise_3">न संकेत, न दोबारा कोशिश: एकदम पैनी नज़र।</string>
+    <string name="win_praise_2">सब मिल गया, लगभग बिना मदद के: खूब देखा।</string>
+    <string name="win_praise_1">सब मिल गया, बाबू की थोड़ी मदद से।</string>
+    <string name="win_chest_open">संदूक खुल गया! “%1$s” मुहर आपके एल्बम में जुड़ गई।</string>
+    <string name="win_unlock">अगले बाज़ार में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec -->
+    <string name="lost_title">दुकानदार दुकान समेट रहा है!</string>
+    <string name="lost_retry">खोज जारी रखें</string>
+    <string name="lost_restart">फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">स्क्रीन के नीचे दी गई सूची की चीज़ें बाज़ार में ढूँढें और उन्हें छुएँ।</string>
+    <string name="how_2">घूमने के लिए उँगली सरकाएँ, ज़ूम के लिए चुटकी लें। कुछ चीज़ें राहगीरों या बोरों के पीछे छिपी होती हैं।</string>
+    <string name="how_3">किसी खाने में चीज़, सिर्फ़ उसकी परछाईं या एक पहेली हो सकती है। उसे छुएँ, बाबू पढ़कर सुनाएगा।</string>
+    <string name="how_4">अंदाज़े से बहुत बार छुएँगे तो दुकानदार दुकान समेट लेगा: आप फिर जारी रख सकते हैं, मिली चीज़ें बनी रहती हैं। संकेत मुफ़्त है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न जानें, न इंतज़ार, न खाता। सब कुछ बिना इंटरनेट के खेला जाता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">बाज़ारों का एल्बम</string>
+    <string name="album_progress">%1$d / %2$d खोजें</string>
+    <string name="album_locked">लेवल %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और छह बाज़ारों से आगे %1$d खोज जीती।</item>
+        <item quantity="other">और छह बाज़ारों से आगे %1$d खोजें जीतीं।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

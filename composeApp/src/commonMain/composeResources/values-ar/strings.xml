@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">استئناف السوق %1$d</string>
+    <string name="home_daily_locked">سوق اليوم بدءًا من المستوى %1$d</string>
+    <string name="home_daily_done">انتهى سوق اليوم</string>
+    <string name="home_daily_pitch">جولة بحث واحدة كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجمات</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d سوق</item>
+        <item quantity="one">صندوق بعد سوق واحد</item>
+        <item quantity="two">صندوق بعد سوقين</item>
+        <item quantity="few">صندوق بعد %1$d أسواق</item>
+        <item quantity="many">صندوق بعد %1$d سوقًا</item>
+        <item quantity="other">صندوق بعد %1$d سوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">سوق الفواكه</string>
+    <string name="market_tissus">سوق الأقمشة</string>
+    <string name="market_epices">سوق التوابل</string>
+    <string name="market_artisans">زقاق الحرفيين</string>
+    <string name="market_brocante">سوق المستعمل الكبير</string>
+    <string name="market_nuit">السوق الليلي</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">سوق اليوم</string>
+    <string name="game_hard">بحث صعب</string>
+    <string name="game_beyond">ما وراء الأسواق الستة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_market">السوق: اسحب لتتجول، وقرّب إصبعيك أو باعدهما للتكبير، والمس غرضًا لتأخذه</string>
+    <plurals name="game_stars_left">
+        <item quantity="zero">ما زال ممكنًا %1$d نجمة</item>
+        <item quantity="one">ما زالت نجمة واحدة ممكنة</item>
+        <item quantity="two">ما زالت نجمتان ممكنتان</item>
+        <item quantity="few">ما زالت %1$d نجمات ممكنة</item>
+        <item quantity="many">ما زالت %1$d نجمة ممكنة</item>
+        <item quantity="other">ما زالت %1$d نجمة ممكنة</item>
+    </plurals>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">البدء من جديد</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s، %2$d من %3$d</string>
+    <string name="want_done">%1$s، تم العثور عليه</string>
+    <string name="heat_0">بارد</string>
+    <string name="heat_1">فاتر</string>
+    <string name="heat_2">ساخن</string>
+    <string name="heat_3">حارق</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">المس ثمرة المانجو على البسطة: ستطير إلى سلتك.</string>
+    <string name="lesson_scroll">السوق أعرض من الشاشة: اسحب بإصبعك لتتجول.</string>
+    <string name="lesson_zoom">قرّب إصبعيك على الشاشة أو باعدهما للتكبير: المفتاح مختبئ خلف صندوق خشبي.</string>
+    <string name="lesson_hint">تائه؟ المس «تلميح»: يشمّ بابو الغرض ويتغير لونه كلما اقتربت منه.</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_silhouette">أغراض لا يظهر منها إلا ظلها</string>
+    <string name="feature_pairs">أغراض يُبحث عنها أزواجًا</string>
+    <string name="feature_riddle">ألغاز مكتوبة</string>
+    <string name="feature_camouflage">أغراض متخفية بألوان البسطات</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">بحثك محفوظ، غرضًا غرضًا.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">السلة ممتلئة!</string>
+    <string name="win_title_1">بحث رائع!</string>
+    <string name="win_title_2">عين بابو!</string>
+    <string name="win_title_3">لا شيء يفوتك!</string>
+    <string name="win_title_4">اتفقنا!</string>
+    <string name="win_title_5">ملك البازار!</string>
+    <string name="win_title_6">وُجد كل شيء!</string>
+    <string name="win_title_7">صيّاد الكنوز الذهبي!</string>
+    <string name="win_praise_3">بلا تلميح ولا إعادة: عين مثالية.</string>
+    <string name="win_praise_2">وجدت كل شيء تقريبًا دون مساعدة: نظرة ثاقبة.</string>
+    <string name="win_praise_1">وجدت كل شيء، بدفعة صغيرة من بابو.</string>
+    <string name="win_chest_open">فُتح الصندوق! ينضم ختم «%1$s» إلى ألبومك.</string>
+    <string name="win_unlock">في السوق التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_title">البائع يجمع بسطته!</string>
+    <string name="lost_retry">متابعة البحث</string>
+    <string name="lost_restart">البدء من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">ابحث في السوق عن أغراض قائمتك، أسفل الشاشة، والمسها.</string>
+    <string name="how_2">اسحب لتتجول، وقرّب إصبعيك أو باعدهما للتكبير. بعض الأغراض تختبئ خلف المارة أو الأكياس.</string>
+    <string name="how_3">قد تُظهر الخانة الغرض نفسه، أو ظله فقط، أو لغزًا. المسها ليقرأها لك بابو.</string>
+    <string name="how_4">إن لمست عشوائيًا مرات كثيرة جمع البائع بسطته: تتابع البحث وتبقى لقاياك معك. التلميح مجاني.</string>
+    <string name="settings_fair">هنا لا إعلانات ولا أرواح ولا انتظار ولا حساب. كل شيء يُلعب دون اتصال.</string>
+    <string name="settings_reset">مسح تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">ألبوم الأسواق</string>
+    <string name="album_progress">%1$d / %2$d جولات بحث</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">حصلت على الختم</string>
+    <string name="album_stamp_todo">ختم ينتظر الفوز به</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d جولة بحث فزت بها ما وراء الأسواق الستة.</item>
+        <item quantity="one">وجولة بحث واحدة فزت بها ما وراء الأسواق الستة.</item>
+        <item quantity="two">وجولتا بحث فزت بهما ما وراء الأسواق الستة.</item>
+        <item quantity="few">و%1$d جولات بحث فزت بها ما وراء الأسواق الستة.</item>
+        <item quantity="many">و%1$d جولة بحث فزت بها ما وراء الأسواق الستة.</item>
+        <item quantity="other">و%1$d جولة بحث فزت بها ما وراء الأسواق الستة.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

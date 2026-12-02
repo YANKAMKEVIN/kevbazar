@@ -36,6 +36,7 @@ import dev.kevin.kevbazar.ui.components.ButtonStyle
 import dev.kevin.kevbazar.ui.components.Mascot
 import dev.kevin.kevbazar.ui.components.Mood
 import dev.kevin.kevbazar.ui.components.Panel
+import dev.kevin.kevbazar.ui.text.say
 import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
@@ -131,7 +132,7 @@ fun LostOverlay(
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    overlay.reason,
+                    say(overlay.reason),
                     style = BazarTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s).testTag("echec-raison"),

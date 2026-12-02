@@ -13,6 +13,7 @@ import dev.kevin.kevbazar.resources.fredoka_semibold
 import dev.kevin.kevbazar.resources.nunito_bold
 import dev.kevin.kevbazar.resources.nunito_extrabold
 import dev.kevin.kevbazar.resources.nunito_regular
+import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
@@ -35,17 +36,19 @@ data class BazarTypography(
 
 @Composable
 fun bazarTypography(): BazarTypography {
-    val round =
+    val roundLatin =
         FontFamily(
             Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
             Font(Res.font.fredoka_bold, FontWeight.Bold),
         )
-    val sans =
+    val sansLatin =
         FontFamily(
             Font(Res.font.nunito_regular, FontWeight.Normal),
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
+    val round = scriptAware(roundLatin)
+    val sans = scriptAware(sansLatin)
     return BazarTypography(
         display =
             TextStyle(

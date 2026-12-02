@@ -107,8 +107,6 @@ class GeneratorTest {
         val c = Circle(0f, 0f, 10f)
         assertTrue(c.covers(Box(0f, 0f, 6f, 6f)))
         assertFalse(c.covers(Box(5f, 5f, 6f, 6f)))
-        assertTrue(Kind.CISEAUX.plural)
-        assertEquals("La mangue", Kind.MANGUE.capital)
         assertTrue(Market.NUIT.night)
         assertEquals(2, Want(Kind.MANGUE, Clue.PICTURE, listOf(1, 2)).count)
         assertEquals(Placed(Kind.CLE, b), Placed(Kind.CLE, b, 0f, 0))

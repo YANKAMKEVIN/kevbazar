@@ -20,6 +20,9 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevbazar.domain.campaign.Campaign
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,6 +53,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // Les émulateurs de CI sont en anglais : le parcours se joue en français, langue d'origine du jeu.
+        LanguagePreference(AndroidStore(context, "kevbazar")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }
