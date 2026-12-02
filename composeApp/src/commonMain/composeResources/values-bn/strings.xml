@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">%1$d নম্বর বাজার আবার শুরু করুন</string>
+    <string name="home_daily_locked">আজকের বাজার লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের বাজার শেষ</string>
+    <string name="home_daily_pitch">দিনে একটা খোঁজ, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি বাজার পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি বাজার পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">ফলের বাজার</string>
+    <string name="market_tissus">কাপড়ের বাজার</string>
+    <string name="market_epices">মশলার হাট</string>
+    <string name="market_artisans">কারিগরদের গলি</string>
+    <string name="market_brocante">বড় পুরোনো জিনিসের হাট</string>
+    <string name="market_nuit">রাতের বাজার</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের বাজার</string>
+    <string name="game_hard">কঠিন খোঁজ</string>
+    <string name="game_beyond">ছয় বাজার পেরিয়ে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_market">বাজার: ঘুরতে আঙুল টানুন, জুম করতে চিমটি কাটুন, কোনো জিনিস তুলতে সেটা ছুঁয়ে দিন</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">এখনো %1$dটি তারা পাওয়া সম্ভব</item>
+        <item quantity="other">এখনো %1$dটি তারা পাওয়া সম্ভব</item>
+    </plurals>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_restart">আবার শুরু</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %3$dটির মধ্যে %2$dটি</string>
+    <string name="want_done">%1$s, পাওয়া গেছে</string>
+    <string name="heat_0">ঠান্ডা</string>
+    <string name="heat_1">কুসুম গরম</string>
+    <string name="heat_2">গরম</string>
+    <string name="heat_3">জ্বলন্ত</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">দোকানের আমটা ছুঁয়ে দিন: সেটা সোজা আপনার ঝুড়িতে চলে যাবে।</string>
+    <string name="lesson_scroll">বাজারটা স্ক্রিনের চেয়ে চওড়া: ঘুরে দেখতে আঙুল টানুন।</string>
+    <string name="lesson_zoom">জুম করতে স্ক্রিনে চিমটি কাটুন: চাবিটা একটা ক্রেটের পেছনে লুকিয়ে আছে।</string>
+    <string name="lesson_hint">খুঁজে পাচ্ছেন না? সংকেত ছুঁয়ে দিন: বাবু জিনিসটা শুঁকে বের করে, আর আপনি কাছে গেলে রং বদলায়।</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_silhouette">শুধু ছায়ায় দেখা জিনিস</string>
+    <string name="feature_pairs">জোড়ায় জোড়ায় খোঁজার জিনিস</string>
+    <string name="feature_riddle">লেখা ধাঁধা</string>
+    <string name="feature_camouflage">দোকানের রঙে মিশে থাকা জিনিস</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার খোঁজ সংরক্ষিত, প্রতিটি জিনিসসহ।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">আবার শুরু করুন</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">ঝুড়ি ভর্তি!</string>
+    <string name="win_title_1">দারুণ খোঁজ!</string>
+    <string name="win_title_2">বাবুর মতো চোখ!</string>
+    <string name="win_title_3">আপনার চোখ কিছুই এড়ায় না!</string>
+    <string name="win_title_4">দরদাম পাকা!</string>
+    <string name="win_title_5">বাজারের রাজা!</string>
+    <string name="win_title_6">সব পাওয়া গেছে!</string>
+    <string name="win_title_7">সোনার সন্ধানী!</string>
+    <string name="win_praise_3">সংকেত ছাড়া, আবার চেষ্টা ছাড়া: নিখুঁত চোখ।</string>
+    <string name="win_praise_2">সব পাওয়া গেছে, প্রায় সাহায্য ছাড়াই: দারুণ দেখেছেন।</string>
+    <string name="win_praise_1">সব পাওয়া গেছে, বাবুর একটু সাহায্যে।</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিলমোহর আপনার অ্যালবামে যোগ হলো।</string>
+    <string name="win_unlock">পরের বাজারে: %1$s।</string>
+    <string name="win_continue">এগিয়ে যান</string>
+
+    <!-- Échec -->
+    <string name="lost_title">দোকানি দোকান গোটাচ্ছে!</string>
+    <string name="lost_retry">খোঁজ চালিয়ে যান</string>
+    <string name="lost_restart">আবার শুরু করুন</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">স্ক্রিনের নিচের তালিকার জিনিসগুলো বাজারে খুঁজুন আর ছুঁয়ে দিন।</string>
+    <string name="how_2">ঘুরতে আঙুল টানুন, জুম করতে চিমটি কাটুন। কিছু জিনিস পথচারী বা বস্তার পেছনে লুকিয়ে থাকে।</string>
+    <string name="how_3">একটা ঘরে জিনিসটা, শুধু তার ছায়া, বা একটা ধাঁধা থাকতে পারে। ছুঁয়ে দিলে বাবু পড়ে শোনাবে।</string>
+    <string name="how_4">আন্দাজে বেশি ছুঁলে দোকানি দোকান গুটিয়ে ফেলে: আপনি আবার চালিয়ে যান, যা পেয়েছেন তা থেকে যায়। সংকেত বিনামূল্যে।</string>
+    <string name="settings_fair">এখানে বিজ্ঞাপন নেই, জীবন নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু ইন্টারনেট ছাড়াই খেলা যায়।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">বাজারের অ্যালবাম</string>
+    <string name="album_progress">%1$d / %2$dটি খোঁজ</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিলমোহর পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিলমোহর জিততে হবে</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা টানা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা টানা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর ছয় বাজার পেরিয়ে %1$dটি খোঁজ জেতা হয়েছে।</item>
+        <item quantity="other">আর ছয় বাজার পেরিয়ে %1$dটি খোঁজ জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

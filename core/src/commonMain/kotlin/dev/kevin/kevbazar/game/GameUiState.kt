@@ -6,6 +6,7 @@ import dev.kevin.kevbazar.domain.model.Clue
 import dev.kevin.kevbazar.domain.model.HuntState
 import dev.kevin.kevbazar.domain.model.Kind
 import dev.kevin.kevbazar.domain.session.Hint
+import dev.kevin.kevbazar.domain.text.Line
 
 /** Ce qu'on joue : un marché de la campagne, ou le marché du jour. */
 sealed interface GameMode {
@@ -28,8 +29,8 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Le bilan de la chine, en une phrase. */
-        val verdict: String,
+        /** Le bilan de la chine, en une phrase (rédigée par l'écran dans la langue du joueur). */
+        val verdict: Line,
         /** Marchés restants avant le prochain coffre (campagne seulement). */
         val toChest: Int,
         /** Marché dont le coffre vient de s'ouvrir, ou -1. */
@@ -42,7 +43,7 @@ sealed interface Overlay {
 
     /** Le vendeur a rangé : [reason] explique la règle. */
     data class Lost(
-        val reason: String,
+        val reason: Line,
     ) : Overlay
 }
 
@@ -51,7 +52,7 @@ enum class Tone { INFO, GOOD, WARN }
 
 /** Une phrase de Babou dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
 data class Note(
-    val text: String,
+    val line: Line,
     val tone: Tone,
     val stamp: Int,
 )
@@ -61,7 +62,7 @@ data class WantCard(
     val kind: Kind,
     val clue: Clue,
     val count: Int,
-    val ask: String,
+    val ask: Line,
 )
 
 /** Demande à l'écran d'amener la vue sur un point du marché (l'indice) ; [stamp] change à chaque demande. */

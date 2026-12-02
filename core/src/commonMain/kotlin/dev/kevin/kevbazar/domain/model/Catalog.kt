@@ -17,53 +17,42 @@ enum class Family { FRUIT, TISSU, CUISINE, ARTISANAT, BROCANTE, JEU }
 
 /**
  * Le catalogue des objets à chiner, tous dessinés en code : leur taille dans le panorama (unités),
- * où ils se rangent, leur famille et leur nom (avec article défini et indéfini, pour les phrases).
+ * où ils se rangent et leur famille. Leurs noms, dans chaque langue, sont dans `domain/text/lang`.
  */
 enum class Kind(
     val w: Float,
     val h: Float,
     val spot: Spot,
     val family: Family,
-    /** « la mangue » */
-    val the: String,
-    /** « une mangue » */
-    val a: String,
 ) {
-    MANGUE(6f, 5f, Spot.TABLE, Family.FRUIT, "la mangue", "une mangue"),
-    ANANAS(6f, 10f, Spot.TABLE, Family.FRUIT, "l'ananas", "un ananas"),
-    BANANES(8f, 9f, Spot.HOOK, Family.FRUIT, "le régime de bananes", "un régime de bananes"),
-    PASTEQUE(10f, 7f, Spot.GROUND, Family.FRUIT, "la pastèque", "une pastèque"),
-    COCO(6f, 6f, Spot.GROUND, Family.FRUIT, "la noix de coco", "une noix de coco"),
-    PAGNE(10f, 5f, Spot.TABLE, Family.TISSU, "le rouleau de pagne", "un rouleau de pagne"),
-    BOBINE(4f, 5f, Spot.TABLE, Family.TISSU, "la bobine de fil", "une bobine de fil"),
-    CISEAUX(6f, 4f, Spot.TABLE, Family.TISSU, "les ciseaux", "des ciseaux"),
-    CHAPEAU(10f, 5f, Spot.HOOK, Family.TISSU, "le chapeau de paille", "un chapeau de paille"),
-    SANDALES(8f, 3.5f, Spot.GROUND, Family.TISSU, "les sandales", "des sandales"),
-    CALEBASSE(8f, 6f, Spot.TABLE, Family.CUISINE, "la calebasse", "une calebasse"),
-    LOUCHE(4f, 9f, Spot.HOOK, Family.CUISINE, "la louche", "une louche"),
-    THEIERE(7f, 7f, Spot.TABLE, Family.CUISINE, "la théière", "une théière"),
-    MORTIER(7f, 11f, Spot.GROUND, Family.CUISINE, "le mortier et son pilon", "un mortier et son pilon"),
-    POISSON(9f, 4f, Spot.TABLE, Family.CUISINE, "le poisson fumé", "un poisson fumé"),
-    CANARI(9f, 10f, Spot.GROUND, Family.ARTISANAT, "la jarre en terre", "une jarre en terre"),
-    DJEMBE(7f, 11f, Spot.GROUND, Family.ARTISANAT, "le djembé", "un djembé"),
-    PANIER(9f, 6f, Spot.TABLE, Family.ARTISANAT, "le panier tressé", "un panier tressé"),
-    COLLIER(6f, 7f, Spot.HOOK, Family.ARTISANAT, "le collier de perles", "un collier de perles"),
-    EVENTAIL(7f, 6f, Spot.TABLE, Family.ARTISANAT, "l'éventail", "un éventail"),
-    RADIO(9f, 6f, Spot.TABLE, Family.BROCANTE, "la radio", "une radio"),
-    LANTERNE(5f, 8f, Spot.HOOK, Family.BROCANTE, "la lampe-tempête", "une lampe-tempête"),
-    REVEIL(5f, 5f, Spot.TABLE, Family.BROCANTE, "le réveil", "un réveil"),
-    LUNETTES(7f, 3f, Spot.TABLE, Family.BROCANTE, "les lunettes", "des lunettes"),
-    CLE(6f, 3f, Spot.TABLE, Family.BROCANTE, "la grosse clé", "une grosse clé"),
-    CADENAS(4f, 5f, Spot.HOOK, Family.BROCANTE, "le cadenas", "un cadenas"),
-    TELEPHONE(3.5f, 6f, Spot.TABLE, Family.BROCANTE, "le vieux téléphone", "un vieux téléphone"),
-    BALLON(6f, 6f, Spot.GROUND, Family.JEU, "le ballon", "un ballon"),
-    ;
-
-    /** Le nom avec une majuscule, en tête de phrase. */
-    val capital: String get() = the.replaceFirstChar { it.uppercaseChar() }
-
-    /** Nom au pluriel grammatical (« les ciseaux sont… ») : l'accord des phrases en dépend. */
-    val plural: Boolean get() = the.startsWith("les ")
+    MANGUE(6f, 5f, Spot.TABLE, Family.FRUIT),
+    ANANAS(6f, 10f, Spot.TABLE, Family.FRUIT),
+    BANANES(8f, 9f, Spot.HOOK, Family.FRUIT),
+    PASTEQUE(10f, 7f, Spot.GROUND, Family.FRUIT),
+    COCO(6f, 6f, Spot.GROUND, Family.FRUIT),
+    PAGNE(10f, 5f, Spot.TABLE, Family.TISSU),
+    BOBINE(4f, 5f, Spot.TABLE, Family.TISSU),
+    CISEAUX(6f, 4f, Spot.TABLE, Family.TISSU),
+    CHAPEAU(10f, 5f, Spot.HOOK, Family.TISSU),
+    SANDALES(8f, 3.5f, Spot.GROUND, Family.TISSU),
+    CALEBASSE(8f, 6f, Spot.TABLE, Family.CUISINE),
+    LOUCHE(4f, 9f, Spot.HOOK, Family.CUISINE),
+    THEIERE(7f, 7f, Spot.TABLE, Family.CUISINE),
+    MORTIER(7f, 11f, Spot.GROUND, Family.CUISINE),
+    POISSON(9f, 4f, Spot.TABLE, Family.CUISINE),
+    CANARI(9f, 10f, Spot.GROUND, Family.ARTISANAT),
+    DJEMBE(7f, 11f, Spot.GROUND, Family.ARTISANAT),
+    PANIER(9f, 6f, Spot.TABLE, Family.ARTISANAT),
+    COLLIER(6f, 7f, Spot.HOOK, Family.ARTISANAT),
+    EVENTAIL(7f, 6f, Spot.TABLE, Family.ARTISANAT),
+    RADIO(9f, 6f, Spot.TABLE, Family.BROCANTE),
+    LANTERNE(5f, 8f, Spot.HOOK, Family.BROCANTE),
+    REVEIL(5f, 5f, Spot.TABLE, Family.BROCANTE),
+    LUNETTES(7f, 3f, Spot.TABLE, Family.BROCANTE),
+    CLE(6f, 3f, Spot.TABLE, Family.BROCANTE),
+    CADENAS(4f, 5f, Spot.HOOK, Family.BROCANTE),
+    TELEPHONE(3.5f, 6f, Spot.TABLE, Family.BROCANTE),
+    BALLON(6f, 6f, Spot.GROUND, Family.JEU),
 }
 
 /** Les six marchés de la campagne, chacun avec ses objets de prédilection et son ambiance. */

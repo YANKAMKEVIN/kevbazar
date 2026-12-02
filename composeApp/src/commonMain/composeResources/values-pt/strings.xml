@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o mercado %1$d</string>
+    <string name="home_daily_locked">Mercado do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Mercado do dia concluído</string>
+    <string name="home_daily_pitch">Uma busca por dia, a mesma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú daqui a %1$d mercado</item>
+        <item quantity="other">Baú daqui a %1$d mercados</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">Mercado da fruta</string>
+    <string name="market_tissus">Mercado dos tecidos</string>
+    <string name="market_epices">Souk das especiarias</string>
+    <string name="market_artisans">Rua dos artesãos</string>
+    <string name="market_brocante">Grande feira da ladra</string>
+    <string name="market_nuit">Mercado noturno</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Mercado do dia</string>
+    <string name="game_hard">Busca difícil</string>
+    <string name="game_beyond">Para lá dos seis mercados</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_market">O mercado: desliza para passear, belisca para fazer zoom, toca num objeto para o apanhar</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Ainda é possível %1$d estrela</item>
+        <item quantity="other">Ainda são possíveis %1$d estrelas</item>
+    </plurals>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Recomeçar</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %2$d de %3$d</string>
+    <string name="want_done">%1$s, encontrado</string>
+    <string name="heat_0">Frio</string>
+    <string name="heat_1">Morno</string>
+    <string name="heat_2">Quente</string>
+    <string name="heat_3">A escaldar</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">Toca na manga da banca: vai direitinha para o teu cesto.</string>
+    <string name="lesson_scroll">O mercado é mais largo do que o ecrã: desliza o dedo para passear.</string>
+    <string name="lesson_zoom">Belisca o ecrã para fazer zoom: a chave esconde-se atrás de uma caixa.</string>
+    <string name="lesson_hint">Perdido? Toca em Dica: o Babou fareja o objeto e muda de cor quando te aproximas.</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_silhouette">objetos que só se veem em sombra</string>
+    <string name="feature_pairs">objetos para encontrar aos pares</string>
+    <string name="feature_riddle">adivinhas escritas</string>
+    <string name="feature_camouflage">objetos camuflados com as cores das bancas</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">A tua busca está guardada, objeto a objeto.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Cesto cheio!</string>
+    <string name="win_title_1">Bela busca!</string>
+    <string name="win_title_2">O olho do Babou!</string>
+    <string name="win_title_3">Nada te escapa!</string>
+    <string name="win_title_4">Negócio fechado!</string>
+    <string name="win_title_5">Rei do bazar!</string>
+    <string name="win_title_6">Está tudo encontrado!</string>
+    <string name="win_title_7">Caçador de pechinchas de ouro!</string>
+    <string name="win_praise_3">Sem dicas nem repetições: um olho perfeito.</string>
+    <string name="win_praise_2">Tudo encontrado, quase sem ajuda: bem visto.</string>
+    <string name="win_praise_1">Tudo encontrado, com uma ajudinha do Babou.</string>
+    <string name="win_chest_open">Baú aberto! O selo «%1$s» junta-se ao teu álbum.</string>
+    <string name="win_unlock">No próximo mercado: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">O vendedor está a arrumar!</string>
+    <string name="lost_retry">Retomar a busca</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Definições</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Encontra no mercado os objetos da tua lista, em baixo no ecrã, e toca neles.</string>
+    <string name="how_2">Desliza para passear, belisca para fazer zoom. Alguns objetos escondem-se atrás das pessoas ou dos sacos.</string>
+    <string name="how_3">Uma casa pode mostrar o objeto, só a sombra ou uma adivinha. Toca nela e o Babou lê-a.</string>
+    <string name="how_4">Demasiados toques ao acaso e o vendedor arruma: retomas a busca e ficas com o que encontraste. As dicas são grátis.</string>
+    <string name="settings_fair">Aqui não há anúncios, nem vidas, nem esperas, nem contas. Tudo se joga sem ligação.</string>
+    <string name="settings_reset">Apagar o meu progresso</string>
+    <string name="settings_reset_confirm">Toca outra vez para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">Álbum dos mercados</string>
+    <string name="album_progress">%1$d / %2$d buscas</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Selo obtido</string>
+    <string name="album_stamp_todo">Selo por ganhar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor série: %1$d dia</item>
+        <item quantity="other">melhor série: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d busca ganha para lá dos seis mercados.</item>
+        <item quantity="other">E %1$d buscas ganhas para lá dos seis mercados.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telemóvel</string>
+</resources>

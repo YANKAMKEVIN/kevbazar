@@ -14,6 +14,7 @@ import dev.kevin.kevbazar.domain.session.GameSession
 import dev.kevin.kevbazar.domain.session.HintStep
 import dev.kevin.kevbazar.domain.session.SavedRun
 import dev.kevin.kevbazar.domain.session.Zone
+import dev.kevin.kevbazar.domain.text.lang.French
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -81,7 +82,7 @@ class SessionTest {
         assertEquals(HintStep.WHERE, first.step)
         assertEquals(SANDAL_B, first.focus)
         assertNull(first.zone)
-        assertTrue(first.text.contains("par terre"))
+        assertTrue(French.say(first.line).contains("par terre"))
         val second = s.hint(55f, 80f)!!
         assertEquals(HintStep.ZONE, second.step)
         assertEquals(SANDAL_B, second.focus)

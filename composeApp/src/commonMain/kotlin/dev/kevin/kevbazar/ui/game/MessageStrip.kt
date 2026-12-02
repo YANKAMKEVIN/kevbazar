@@ -32,6 +32,7 @@ import dev.kevin.kevbazar.resources.Res
 import dev.kevin.kevbazar.resources.upcoming
 import dev.kevin.kevbazar.ui.components.BazarIcons
 import dev.kevin.kevbazar.ui.text.label
+import dev.kevin.kevbazar.ui.text.say
 import dev.kevin.kevbazar.ui.text.text
 import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.BazarTheme
@@ -99,12 +100,12 @@ private fun messageFor(state: GameUiState): Message? {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        hint != null -> Message(hint.text, BazarColors.Gold, BazarIcons.Hint, dismiss = true)
+        hint != null -> Message(say(hint.line), BazarColors.Gold, BazarIcons.Hint, dismiss = true)
         note != null ->
             when (note.tone) {
-                Tone.GOOD -> Message(note.text, BazarColors.Gold, BazarIcons.Check)
-                Tone.WARN -> Message(note.text, BazarColors.Danger, BazarIcons.Cross)
-                Tone.INFO -> Message(note.text, BazarColors.Line, null)
+                Tone.GOOD -> Message(say(note.line), BazarColors.Gold, BazarIcons.Check)
+                Tone.WARN -> Message(say(note.line), BazarColors.Danger, BazarIcons.Cross)
+                Tone.INFO -> Message(say(note.line), BazarColors.Line, null)
             }
         lesson != null -> Message(stringResource(lesson.text), BazarColors.Gold, null)
         upcoming != null ->

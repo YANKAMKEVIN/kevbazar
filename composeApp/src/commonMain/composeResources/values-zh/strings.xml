@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 个集市</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日集市</string>
+    <string name="home_daily_done">今日集市已完成</string>
+    <string name="home_daily_pitch">每天一场淘宝，所有人都一样</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 个集市开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">水果集市</string>
+    <string name="market_tissus">布料集市</string>
+    <string name="market_epices">香料市集</string>
+    <string name="market_artisans">手艺人小巷</string>
+    <string name="market_brocante">大旧货市场</string>
+    <string name="market_nuit">夜市</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日集市</string>
+    <string name="game_hard">困难淘宝</string>
+    <string name="game_beyond">六个集市之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_market">集市：滑动来逛，双指捏合来缩放，点一下物品就能拿走</string>
+    <plurals name="game_stars_left">
+        <item quantity="other">还能拿到 %1$d 颗星</item>
+    </plurals>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重来</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s，%2$d/%3$d</string>
+    <string name="want_done">%1$s，已找到</string>
+    <string name="heat_0">冷</string>
+    <string name="heat_1">温</string>
+    <string name="heat_2">热</string>
+    <string name="heat_3">烫</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">点一下摊位上的芒果：它会飞进你的篮子。</string>
+    <string name="lesson_scroll">集市比屏幕还宽：用手指滑动来逛逛。</string>
+    <string name="lesson_zoom">双指捏合屏幕来放大：钥匙藏在一个板条箱后面。</string>
+    <string name="lesson_hint">找不到？点“提示”：巴布会嗅出物品，你靠近时它会变色。</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_silhouette">只露出影子的物品</string>
+    <string name="feature_pairs">要成对寻找的物品</string>
+    <string name="feature_riddle">文字谜语</string>
+    <string name="feature_camouflage">和摊位同色、伪装起来的物品</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的淘宝进度已保存，一件不落。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">首页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">满满一篮！</string>
+    <string name="win_title_1">淘得漂亮！</string>
+    <string name="win_title_2">巴布的眼力！</string>
+    <string name="win_title_3">什么都逃不过你的眼睛！</string>
+    <string name="win_title_4">成交！</string>
+    <string name="win_title_5">集市之王！</string>
+    <string name="win_title_6">全都找到了！</string>
+    <string name="win_title_7">金牌淘宝客！</string>
+    <string name="win_praise_3">没用提示，也没重来：眼力满分。</string>
+    <string name="win_praise_2">全部找到，几乎没靠帮忙：好眼力。</string>
+    <string name="win_praise_1">全部找到，巴布帮了一点小忙。</string>
+    <string name="win_chest_open">宝箱打开了！“%1$s”印章收进了你的相册。</string>
+    <string name="win_unlock">下一个集市：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_title">摊主收摊了！</string>
+    <string name="lost_retry">继续淘宝</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">在集市里找到屏幕下方清单上的物品，然后点一下。</string>
+    <string name="how_2">滑动来逛，双指捏合来缩放。有些物品藏在行人或麻袋后面。</string>
+    <string name="how_3">一个格子可能显示物品本身、只有影子，或是一则谜语。点一下，巴布会读给你听。</string>
+    <string name="how_4">乱点太多次，摊主就会收摊：你可以接着找，找到的东西都还在。提示是免费的。</string>
+    <string name="settings_fair">这里没有广告、没有体力、不用等待、不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即可全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">集市相册</string>
+    <string name="album_progress">%1$d / %2$d 场</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待赢取的印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另外在六个集市之外赢了 %1$d 场。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

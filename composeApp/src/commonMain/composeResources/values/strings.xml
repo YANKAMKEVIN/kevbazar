@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Grand\nbazar</string>
+    <string name="app_title" translatable="false">Grand\nbazar</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -119,4 +119,6 @@
         <item quantity="one">Et %1$d chine gagnée au-delà des six marchés.</item>
         <item quantity="other">Et %1$d chines gagnées au-delà des six marchés.</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

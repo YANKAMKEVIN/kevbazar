@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan pasar %1$d</string>
+    <string name="home_daily_locked">Pasar hari ini mulai level %1$d</string>
+    <string name="home_daily_done">Pasar hari ini selesai</string>
+    <string name="home_daily_pitch">Satu perburuan sehari, sama untuk semua orang</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d pasar lagi</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">Pasar Buah</string>
+    <string name="market_tissus">Pasar Kain</string>
+    <string name="market_epices">Pasar Rempah</string>
+    <string name="market_artisans">Lorong Perajin</string>
+    <string name="market_brocante">Pasar Loak Raya</string>
+    <string name="market_nuit">Pasar Malam</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Pasar hari ini</string>
+    <string name="game_hard">Perburuan sulit</string>
+    <string name="game_beyond">Di luar enam pasar</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_market">Pasar: geser untuk berjalan-jalan, cubit untuk memperbesar, sentuh barang untuk mengambilnya</string>
+    <plurals name="game_stars_left">
+        <item quantity="other">Masih bisa dapat %1$d bintang</item>
+    </plurals>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Ulang</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %2$d dari %3$d</string>
+    <string name="want_done">%1$s, ketemu</string>
+    <string name="heat_0">Dingin</string>
+    <string name="heat_1">Hangat</string>
+    <string name="heat_2">Panas</string>
+    <string name="heat_3">Membara</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">Sentuh mangga di lapak: mangga itu langsung masuk ke keranjangmu.</string>
+    <string name="lesson_scroll">Pasarnya lebih lebar dari layar: geser jarimu untuk berjalan-jalan.</string>
+    <string name="lesson_zoom">Cubit layar untuk memperbesar: kuncinya bersembunyi di balik peti.</string>
+    <string name="lesson_hint">Bingung? Sentuh Petunjuk: Babou mengendus barangnya dan berubah warna saat kamu mendekat.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_silhouette">barang yang hanya tampak bayangannya</string>
+    <string name="feature_pairs">barang yang dicari berpasangan</string>
+    <string name="feature_riddle">teka-teki tertulis</string>
+    <string name="feature_camouflage">barang yang berkamuflase dengan warna lapak</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Perburuanmu tersimpan, barang demi barang.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Keranjang penuh!</string>
+    <string name="win_title_1">Perburuan hebat!</string>
+    <string name="win_title_2">Mata Babou!</string>
+    <string name="win_title_3">Tak ada yang lolos darimu!</string>
+    <string name="win_title_4">Sepakat!</string>
+    <string name="win_title_5">Raja bazar!</string>
+    <string name="win_title_6">Semua ketemu!</string>
+    <string name="win_title_7">Pemburu barang emas!</string>
+    <string name="win_praise_3">Tanpa petunjuk, tanpa mengulang: mata yang sempurna.</string>
+    <string name="win_praise_2">Semua ketemu, hampir tanpa bantuan: jeli sekali.</string>
+    <string name="win_praise_1">Semua ketemu, dengan sedikit bantuan Babou.</string>
+    <string name="win_chest_open">Peti terbuka! Cap “%1$s” masuk ke albummu.</string>
+    <string name="win_unlock">Di pasar berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Penjualnya berkemas!</string>
+    <string name="lost_retry">Lanjutkan perburuan</string>
+    <string name="lost_restart">Mulai ulang</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Temukan di pasar barang-barang dalam daftarmu, di bawah layar, lalu sentuh.</string>
+    <string name="how_2">Geser untuk berjalan-jalan, cubit untuk memperbesar. Ada barang yang bersembunyi di balik orang lewat atau karung.</string>
+    <string name="how_3">Sebuah kotak bisa menampilkan barangnya, bayangannya saja, atau teka-teki. Sentuh agar Babou membacakannya.</string>
+    <string name="how_4">Terlalu banyak sentuhan asal dan penjualnya berkemas: kamu lanjut, temuanmu tetap ada. Petunjuk gratis.</string>
+    <string name="settings_fair">Di sini tidak ada iklan, nyawa, waktu tunggu, atau akun. Semua bisa dimainkan tanpa internet.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Sentuh sekali lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">Album pasar</string>
+    <string name="album_progress">%1$d / %2$d perburuan</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap untuk dimenangkan</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d perburuan dimenangkan di luar enam pasar.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

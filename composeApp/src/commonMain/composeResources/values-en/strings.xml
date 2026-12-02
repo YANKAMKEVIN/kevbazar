@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume market %1$d</string>
+    <string name="home_daily_locked">Market of the day from level %1$d</string>
+    <string name="home_daily_done">Market of the day done</string>
+    <string name="home_daily_pitch">One hunt a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d market</item>
+        <item quantity="other">Chest in %1$d markets</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Les six marchés -->
+    <string name="market_fruits">Fruit Market</string>
+    <string name="market_tissus">Cloth Market</string>
+    <string name="market_epices">Spice Souk</string>
+    <string name="market_artisans">Craftsmen's Lane</string>
+    <string name="market_brocante">Great Flea Market</string>
+    <string name="market_nuit">Night Market</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Market of the day</string>
+    <string name="game_hard">Tough hunt</string>
+    <string name="game_beyond">Beyond the six markets</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_market">The market: swipe to stroll, pinch to zoom, tap an item to pick it up</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">%1$d star still possible</item>
+        <item quantity="other">%1$d stars still possible</item>
+    </plurals>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Start over</string>
+
+    <!-- Liste et chaleur de Babou -->
+    <string name="want_progress">%1$s, %2$d of %3$d</string>
+    <string name="want_done">%1$s, found</string>
+    <string name="heat_0">Cold</string>
+    <string name="heat_1">Warm</string>
+    <string name="heat_2">Hot</string>
+    <string name="heat_3">Burning</string>
+
+    <!-- Bandeau de Babou -->
+    <string name="lesson_tap">Tap the mango on the stall: it pops into your basket.</string>
+    <string name="lesson_scroll">The market is wider than the screen: swipe to stroll along.</string>
+    <string name="lesson_zoom">Pinch the screen to zoom: the key is hiding behind a crate.</string>
+    <string name="lesson_hint">Lost? Tap Hint: Babou sniffs out the item and changes colour as you get closer.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_silhouette">items shown only as shadows</string>
+    <string name="feature_pairs">items to find in pairs</string>
+    <string name="feature_riddle">written riddles</string>
+    <string name="feature_camouflage">items camouflaged in the colours of the stalls</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your hunt is saved, item by item.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Basket full!</string>
+    <string name="win_title_1">Great hunt!</string>
+    <string name="win_title_2">Babou's eye!</string>
+    <string name="win_title_3">Nothing gets past you!</string>
+    <string name="win_title_4">It's a deal!</string>
+    <string name="win_title_5">King of the bazaar!</string>
+    <string name="win_title_6">All found!</string>
+    <string name="win_title_7">Golden bargain hunter!</string>
+    <string name="win_praise_3">No hints, no retries: a perfect eye.</string>
+    <string name="win_praise_2">All found, with almost no help: well spotted.</string>
+    <string name="win_praise_1">All found, with a little nudge from Babou.</string>
+    <string name="win_chest_open">Chest opened! The “%1$s” stamp joins your album.</string>
+    <string name="win_unlock">At the next market: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_title">The stallholder is packing up!</string>
+    <string name="lost_retry">Resume the hunt</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Find the items on your list, at the bottom of the screen, in the market and tap them.</string>
+    <string name="how_2">Swipe to stroll, pinch to zoom. Some items hide behind passers-by or sacks.</string>
+    <string name="how_3">A box can show the item, just its shadow, or a riddle. Tap it and Babou reads it out.</string>
+    <string name="how_4">Too many random taps and the stallholder packs up: you carry on and keep your finds. Hints are free.</string>
+    <string name="settings_fair">No ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Album -->
+    <string name="album_title">Market album</string>
+    <string name="album_progress">%1$d / %2$d hunts</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to win</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Plus %1$d hunt won beyond the six markets.</item>
+        <item quantity="other">Plus %1$d hunts won beyond the six markets.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>
