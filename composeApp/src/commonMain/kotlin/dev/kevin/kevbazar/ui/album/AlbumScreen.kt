@@ -1,8 +1,6 @@
 package dev.kevin.kevbazar.ui.album
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -19,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -45,8 +41,9 @@ import dev.kevin.kevbazar.resources.album_title
 import dev.kevin.kevbazar.resources.back
 import dev.kevin.kevbazar.resources.stars
 import dev.kevin.kevbazar.ui.components.BazarIcons
+import dev.kevin.kevbazar.ui.components.CrateTally
 import dev.kevin.kevbazar.ui.components.MenuScaffold
-import dev.kevin.kevbazar.ui.components.ProgressPill
+import dev.kevin.kevbazar.ui.components.priceTag
 import dev.kevin.kevbazar.ui.scene.Pen
 import dev.kevin.kevbazar.ui.scene.drawKind
 import dev.kevin.kevbazar.ui.text.stageName
@@ -79,11 +76,14 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = BazarTheme.type.bodyStrong,
+                style = BazarTheme.type.bodyStrong.copy(color = BazarColors.Kraft),
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = BazarTheme.type.body)
+                Text(
+                    pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond),
+                    style = BazarTheme.type.body.copy(color = BazarColors.Kraft),
+                )
             }
         }
     }
@@ -92,23 +92,22 @@ fun AlbumScreenContent(
 @Composable
 private fun Stage(card: StageCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (reached) BazarColors.Paper else BazarColors.CreamDeep)
-            .border(Dimens.border, if (card.current) BazarColors.Action else BazarColors.Line, shape)
-            .padding(Spacing.m)
+            .priceTag(
+                face = if (reached) BazarColors.Kraft else BazarColors.KraftDeep,
+                edge = if (card.current) BazarColors.Fruit else BazarColors.KraftEdge,
+            ).padding(Spacing.m)
             .testTag("page-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = BazarTheme.type.heading)
+            Text(stringResource(stageName(card.index)), style = BazarTheme.type.heading.copy(color = BazarColors.Charcoal))
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                CrateTally(card.won, Campaign.STAGE, chalk = false)
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),

@@ -1,21 +1,16 @@
 package dev.kevin.kevbazar.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -23,50 +18,68 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
 import dev.kevin.kevbazar.ui.theme.Spacing
 
-/** Fond de tous les écrans : crème qui fonce doucement vers le bas, contenu dans la zone sûre. */
-@Composable
-fun ScreenBackground(
-    modifier: Modifier = Modifier,
-    content: @Composable BoxScope.() -> Unit,
-) {
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(BazarColors.Cream, BazarColors.CreamDeep)))
-            .safeDrawingPadding(),
-        content = content,
-    )
-}
-
-/** Carte de papier : le support des textes hors du plateau. */
+/**
+ * Feuille de papier kraft, comme celle qui emballe les fruits : le support des textes hors du marché.
+ * Coin replié en haut à droite, ombre portée sur les planches. Ce qui s'y écrit est à l'encre.
+ */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val shape = RoundedCornerShape(Dimens.crateCorner / 2)
     Column(
         modifier
-            .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(BazarColors.Paper)
-            .border(Dimens.border, BazarColors.Line, RoundedCornerShape(Dimens.cardRadius))
-            .padding(Spacing.l),
+            .drawBehind {
+                drawRoundRect(SHEET_SHADOW, Offset(0f, Dimens.crateDrop.toPx()), size, CornerRadius(Dimens.crateCorner.toPx() / 2))
+            }.clip(shape)
+            .background(Brush.verticalGradient(listOf(BazarColors.Kraft, BazarColors.KraftDeep)))
+            .drawBehind {
+                // Le coin replié : un triangle de kraft plus foncé, et l'ombre de la planche dessous.
+                val fold = Dimens.tagNotch.toPx() * FOLD
+                val corner =
+                    Path().apply {
+                        moveTo(size.width - fold, 0f)
+                        lineTo(size.width, 0f)
+                        lineTo(size.width, fold)
+                        close()
+                    }
+                drawPath(corner, BazarColors.Wall)
+                val flap =
+                    Path().apply {
+                        moveTo(size.width - fold, 0f)
+                        lineTo(size.width - fold, fold)
+                        lineTo(size.width, fold)
+                        close()
+                    }
+                drawPath(flap, BazarColors.KraftEdge)
+            }.padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
     )
 }
 
-/** Écran secondaire (réglages, carnet) : bouton retour, titre, contenu centré de largeur bornée. */
+/**
+ * Écran secondaire (réglages, album) : la bâche en haut, avec la cagette de retour et le titre peint sur
+ * une étiquette de kraft ; dessous, le contenu centré, de largeur bornée, sur les planches de l'étal.
+ */
 @Composable
 fun MenuScaffold(
     title: String,
@@ -76,13 +89,32 @@ fun MenuScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ScreenBackground(Modifier.testTag(tag)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
-            Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
-                RoundIconButton(BazarIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = BazarTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+        Column(Modifier.fillMaxSize()) {
+            Awning(height = Dimens.awningBar) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.m).align(Alignment.Center),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+                ) {
+                    RoundIconButton(BazarIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
+                    Box(Modifier.weight(1f, fill = false).priceTag().padding(horizontal = Spacing.m, vertical = Spacing.xxs)) {
+                        Text(
+                            title,
+                            style = BazarTheme.type.title.copy(color = BazarColors.Charcoal),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                    }
+                }
             }
             Column(
-                Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
+                Modifier
+                    .widthIn(max = Dimens.contentMaxWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.l)
+                    .padding(top = Spacing.s)
+                    .align(Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m),
                 content = content,
             )
@@ -97,40 +129,20 @@ fun StarRow(
     modifier: Modifier = Modifier,
     of: Int = MAX_STARS,
     size: Dp = Dimens.star,
+    empty: Color = BazarColors.InkFaint,
 ) {
     Row(modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         repeat(of) { i ->
             Icon(
                 BazarIcons.Star,
                 contentDescription = null,
-                tint = if (i < count) BazarColors.Gold else BazarColors.InkFaint,
+                tint = if (i < count) BazarColors.FruitInk else empty,
                 modifier = Modifier.size(size),
             )
         }
     }
 }
 
-/** Jauge de progression en pilule (vers le prochain coffre). */
-@Composable
-fun ProgressPill(
-    fraction: Float,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier
-            .height(Dimens.progressBar)
-            .clip(CircleShape)
-            .background(BazarColors.Line),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
-                .height(Dimens.progressBar)
-                .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(BazarColors.Gold, BazarColors.GoldDeep))),
-        )
-    }
-}
-
 const val MAX_STARS = 3
-private const val MIN_FILL = 0.04f
+private val SHEET_SHADOW = Color(0x59000000)
+private const val FOLD = 1.6f

@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">%1$d নম্বর বাজার আবার শুরু করুন</string>
+    <string name="home_unpack">পসরা সাজাও</string>
     <string name="home_daily_locked">আজকের বাজার লেভেল %1$d থেকে</string>
     <string name="home_daily_done">আজকের বাজার শেষ</string>
     <string name="home_daily_pitch">দিনে একটা খোঁজ, সবার জন্য একই</string>
@@ -11,9 +12,9 @@
         <item quantity="one">%1$dটি তারা</item>
         <item quantity="other">%1$dটি তারা</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">আর %1$dটি বাজার পরে সিন্দুক</item>
-        <item quantity="other">আর %1$dটি বাজার পরে সিন্দুক</item>
+    <plurals name="arrival_in">
+        <item quantity="one">আর %1$dটি বাজার পরে নতুন মাল</item>
+        <item quantity="other">আর %1$dটি বাজার পরে নতুন মাল</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">টানা %1$d দিন</item>

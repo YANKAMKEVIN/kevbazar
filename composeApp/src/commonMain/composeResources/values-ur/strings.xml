@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">بازار %1$d دوبارہ شروع کریں</string>
+    <string name="home_unpack">سامان سجاؤ</string>
     <string name="home_daily_locked">آج کا بازار لیول %1$d سے</string>
     <string name="home_daily_done">آج کا بازار مکمل</string>
     <string name="home_daily_pitch">روز ایک تلاش، سب کے لیے ایک جیسی</string>
@@ -11,9 +12,9 @@
         <item quantity="one">%1$d ستارہ</item>
         <item quantity="other">%1$d ستارے</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">%1$d بازار بعد صندوق</item>
-        <item quantity="other">%1$d بازار بعد صندوق</item>
+    <plurals name="arrival_in">
+        <item quantity="one">%1$d بازار بعد نیا مال</item>
+        <item quantity="other">%1$d بازار بعد نیا مال</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">لگاتار %1$d دن</item>

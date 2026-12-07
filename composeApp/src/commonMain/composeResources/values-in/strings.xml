@@ -4,14 +4,15 @@
 
     <!-- Accueil -->
     <string name="home_resume">Lanjutkan pasar %1$d</string>
+    <string name="home_unpack">Bongkar</string>
     <string name="home_daily_locked">Pasar hari ini mulai level %1$d</string>
     <string name="home_daily_done">Pasar hari ini selesai</string>
     <string name="home_daily_pitch">Satu perburuan sehari, sama untuk semua orang</string>
     <plurals name="stars">
         <item quantity="other">%1$d bintang</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="other">Peti dalam %1$d pasar lagi</item>
+    <plurals name="arrival_in">
+        <item quantity="other">Kiriman berikutnya dalam %1$d pasar lagi</item>
     </plurals>
     <plurals name="streak">
         <item quantity="other">%1$d hari berturut-turut</item>

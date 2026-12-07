@@ -20,7 +20,11 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -38,6 +42,7 @@ import dev.kevin.kevbazar.ui.components.LocalAnimated
 import dev.kevin.kevbazar.ui.components.ScreenBackground
 import dev.kevin.kevbazar.ui.scene.Pen
 import dev.kevin.kevbazar.ui.scene.drawKind
+import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.Dimens
 import dev.kevin.kevbazar.ui.theme.Spacing
 import dev.kevin.kit.ui.KeepScreenOn
@@ -112,15 +117,20 @@ fun GameScreenContent(
                     BabouBadge(state, v, scene.babouShake(frame), Modifier.align(Alignment.BottomStart).padding(Spacing.xs))
                 }
             }
-            WantBar(
-                state,
-                scene,
-                frame,
-                onEvent,
-                { i, at -> chips[i] = at },
-                Modifier.widthIn(max = Dimens.contentMaxWidth),
-            )
-            GameToolBar(state, view, onEvent)
+            Column(
+                Modifier.fillMaxWidth().drawBehind { drawCounterEdge() }.padding(top = Dimens.counterEdge),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                WantBar(
+                    state,
+                    scene,
+                    frame,
+                    onEvent,
+                    { i, at -> chips[i] = at },
+                    Modifier.widthIn(max = Dimens.contentMaxWidth),
+                )
+                GameToolBar(state, view, onEvent)
+            }
         }
         view?.let { v -> Flights(state, scene, frame, v, marketAt) { chips[it] } }
         when (val overlay = state.overlay) {
@@ -130,6 +140,14 @@ fun GameScreenContent(
             is Overlay.Lost -> LostOverlay(overlay, state.canRetry, onEvent)
         }
     }
+}
+
+/** Le rebord de l'étal sous le marché : une planche de bois blond, sa tranche, son ombre. */
+private fun DrawScope.drawCounterEdge() {
+    val edge = Dimens.counterEdge.toPx()
+    drawRect(COUNTER_SHADOW, Offset(0f, edge), Size(size.width, edge))
+    drawRect(BazarColors.Pine, Offset.Zero, Size(size.width, edge * EDGE_TOP))
+    drawRect(BazarColors.PineShade, Offset(0f, edge * EDGE_TOP), Size(size.width, edge * (1 - EDGE_TOP)))
 }
 
 /** Amène la vue de [from] à [to] en douceur (d'un coup si les animations sont coupées). */
@@ -185,4 +203,6 @@ private fun Flights(
 }
 
 private const val GLIDE_MS = 520f
+private const val EDGE_TOP = 0.6f
+private val COUNTER_SHADOW = Color(0x40000000)
 private const val SHRINK = 0.6f

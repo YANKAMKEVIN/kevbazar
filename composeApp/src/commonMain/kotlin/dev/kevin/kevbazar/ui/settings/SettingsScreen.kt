@@ -86,7 +86,7 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = BazarColors.Action, checkedThumbColor = BazarColors.White),
+                        colors = SwitchDefaults.colors(checkedTrackColor = BazarColors.Awning, checkedThumbColor = BazarColors.White),
                     )
                 }
             }
@@ -96,7 +96,7 @@ fun SettingsScreenContent(
                     style = BazarTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), BazarTheme.type.bodyStrong, BazarColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), BazarTheme.type.bodyStrong, BazarColors.Awning)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = BazarTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -115,7 +115,7 @@ fun SettingsScreenContent(
             )
             Text(
                 stringResource(Res.string.settings_version, state.version),
-                style = BazarTheme.type.caption,
+                style = BazarTheme.type.caption.copy(color = BazarColors.Kraft),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -136,9 +136,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = BazarColors.Action,
-                activeTrackColor = BazarColors.Action,
-                inactiveTrackColor = BazarColors.Line,
+                thumbColor = BazarColors.Fruit,
+                activeTrackColor = BazarColors.Awning,
+                inactiveTrackColor = BazarColors.KraftEdge,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

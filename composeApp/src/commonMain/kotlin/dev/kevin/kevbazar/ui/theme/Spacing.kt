@@ -54,4 +54,42 @@ object Dimens {
     val babou = 72.dp
     val messageStrip = 72.dp
     val starSmall = 16.dp
+
+    // L'étal.
+
+    /** Bâche de l'accueil et des menus (toile tendue), puis ses festons. */
+    val awning = 64.dp
+    val awningBar = 56.dp
+    val scallop = 12.dp
+
+    /** Largeur d'une rayure de la bâche. */
+    val stripe = 28.dp
+    val plank = 30.dp
+    val plankGap = 2.dp
+
+    /** Cagette : montants d'angle, bande de la poignée, poignée découpée, coin, ombre portée. */
+    val cratePost = 14.dp
+    val crateHandleBand = 15.dp
+    val crateHandleWidth = 40.dp
+    val crateHandleHeight = 7.dp
+    val crateCorner = 4.dp
+    val crateDrop = 4.dp
+    val crateLabelPad = 6.dp
+    val crateLabelBand = 4.dp
+    val nail = 1.6.dp
+
+    /** Ardoise : cadre de bois, coin, ficelles. */
+    val slateFrame = 5.dp
+    val slateCorner = 6.dp
+    val string = 1.5.dp
+
+    /** Étiquette-prix : encoche du trou, coin coupé. */
+    val tagHole = 3.5.dp
+    val tagNotch = 10.dp
+    val chalkIcon = 18.dp
+    val tallyCrate = 14.dp
+    val mascotHome = 104.dp
+    val signMaxWidth = 340.dp
+    val titleTagMax = 190.dp
+    val counterEdge = 10.dp
 }

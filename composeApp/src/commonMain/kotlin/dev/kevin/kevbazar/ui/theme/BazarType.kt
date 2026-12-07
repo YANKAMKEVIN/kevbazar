@@ -8,8 +8,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevbazar.resources.Res
-import dev.kevin.kevbazar.resources.fredoka_bold
-import dev.kevin.kevbazar.resources.fredoka_semibold
+import dev.kevin.kevbazar.resources.chewy
 import dev.kevin.kevbazar.resources.nunito_bold
 import dev.kevin.kevbazar.resources.nunito_extrabold
 import dev.kevin.kevbazar.resources.nunito_regular
@@ -17,12 +16,15 @@ import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie de l'étal :
+ *  - Chewy, lettre ronde et pâteuse de pancarte peinte : le titre, les libellés des cagettes, les
+ *    titres, les prix à la craie sur l'ardoise ;
+ *  - Nunito pour le texte courant (lisible en petit, chiffres nets).
+ * Hors écriture latine, la police du système prend le relais (scriptAware). Échelle courte.
  */
 @Immutable
 data class BazarTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Titres d'émotion (victoire, échec) : dessinés avec contour et relief. */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -32,43 +34,44 @@ data class BazarTypography(
     val bodyStrong: TextStyle,
     val label: TextStyle,
     val caption: TextStyle,
+    /** Le nom du jeu, à la craie sur l'ardoise de l'étal. */
+    val sign: TextStyle,
+    /** Craie sur l'ardoise : grand (prix, titre) et petit (mention). */
+    val chalk: TextStyle,
+    val chalkSmall: TextStyle,
+    /** Texte net, couleur craie, sur l'ardoise : là où il faut lire une consigne sans hésiter. */
+    val onSlate: TextStyle,
+    /** Mention tamponnée sur l'étiquette d'une cagette (« marché 12 »). */
+    val stamp: TextStyle,
 )
 
+@Suppress("LongMethod")
 @Composable
 fun bazarTypography(): BazarTypography {
-    val roundLatin =
-        FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
+    val painted = scriptAware(FontFamily(Font(Res.font.chewy, FontWeight.Normal)))
+    val sans =
+        scriptAware(
+            FontFamily(
+                Font(Res.font.nunito_regular, FontWeight.Normal),
+                Font(Res.font.nunito_bold, FontWeight.Bold),
+                Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
+            ),
         )
-    val sansLatin =
-        FontFamily(
-            Font(Res.font.nunito_regular, FontWeight.Normal),
-            Font(Res.font.nunito_bold, FontWeight.Bold),
-            Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
-        )
-    val round = scriptAware(roundLatin)
-    val sans = scriptAware(sansLatin)
+    // La police du système n'a pas la pâte de Chewy : on la demande grasse.
+    val weight = if (painted == FontFamily.Default) FontWeight.Bold else FontWeight.Normal
     return BazarTypography(
         display =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
+                fontFamily = painted,
+                fontWeight = weight,
                 fontSize = 40.sp,
                 lineHeight = 44.sp,
-                color = BazarColors.Gold,
+                color = BazarColors.Fruit,
             ),
-        title = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, color = BazarColors.Ink),
-        heading =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
-                color = BazarColors.Ink,
-            ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = BazarColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = BazarColors.Ink),
+        title = TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 28.sp, lineHeight = 32.sp, color = BazarColors.Ink),
+        heading = TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 20.sp, lineHeight = 24.sp, color = BazarColors.Ink),
+        button = TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 24.sp, lineHeight = 26.sp, color = BazarColors.Charcoal),
+        number = TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 20.sp, lineHeight = 22.sp, color = BazarColors.Ink),
         body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = BazarColors.Ink),
         bodyStrong =
             TextStyle(
@@ -93,6 +96,27 @@ fun bazarTypography(): BazarTypography {
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
                 color = BazarColors.InkSoft,
+            ),
+        sign = TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 46.sp, lineHeight = 46.sp, color = BazarColors.Chalk),
+        chalk = TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 20.sp, lineHeight = 23.sp, color = BazarColors.Chalk),
+        chalkSmall =
+            TextStyle(fontFamily = painted, fontWeight = weight, fontSize = 16.sp, lineHeight = 19.sp, color = BazarColors.Chalk),
+        onSlate =
+            TextStyle(
+                fontFamily = sans,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 19.sp,
+                color = BazarColors.Chalk,
+            ),
+        stamp =
+            TextStyle(
+                fontFamily = sans,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 12.sp,
+                lineHeight = 14.sp,
+                letterSpacing = 1.sp,
+                color = BazarColors.FruitInk,
             ),
     )
 }
