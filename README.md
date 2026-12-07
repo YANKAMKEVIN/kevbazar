@@ -31,6 +31,15 @@ brocante, marché de nuit), les 4 premiers apprennent un geste chacun (toucher, 
 des marchés sans fin ensuite, un coffre et un tampon toutes les 10 chines, des nouveautés annoncées à
 l'avance (ombres, paires, énigmes, camouflage), et un marché du jour qui fait grandir une série.
 
+## L'étal et son ardoise
+
+L'interface est fabriquée avec l'étal du marchand : bâche rayée vert et toile en haut de l'écran,
+ardoise pendue où le nom du jeu et le prochain arrivage s'écrivent à la craie, boutons en cagettes de
+bois blond portant une étiquette d'origine tamponnée (« Déballer », niveau 12), étiquettes-prix en
+kraft pour la liste et les étoiles, sacs en papier pour les outils, feuilles de kraft pour les menus.
+Titres en Chewy. À l'arrivée, l'ardoise se balance au bout de ses ficelles puis s'immobilise ; rien
+ne bouge au repos, et le balancement est coupé quand les animations le sont.
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -81,5 +90,6 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
+Police Chewy (licence Apache 2.0, `composeApp/src/commonMain/composeResources/files/licences/`) et Nunito
+(SIL Open Font License). Sons, musique, icône et illustrations créés pour
 le jeu, par synthèse et dessin en code.

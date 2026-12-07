@@ -6,6 +6,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,8 +39,9 @@ import dev.kevin.kevbazar.game.GameEvent
 import dev.kevin.kevbazar.game.GameMode
 import dev.kevin.kevbazar.game.Overlay
 import dev.kevin.kevbazar.resources.Res
-import dev.kevin.kevbazar.resources.chest_in
+import dev.kevin.kevbazar.resources.arrival_in
 import dev.kevin.kevbazar.resources.game_level
+import dev.kevin.kevbazar.resources.home_unpack
 import dev.kevin.kevbazar.resources.pause_home
 import dev.kevin.kevbazar.resources.stars
 import dev.kevin.kevbazar.resources.streak
@@ -52,13 +54,13 @@ import dev.kevin.kevbazar.resources.win_unlock
 import dev.kevin.kevbazar.ui.components.AppButton
 import dev.kevin.kevbazar.ui.components.BazarIcons
 import dev.kevin.kevbazar.ui.components.ButtonStyle
+import dev.kevin.kevbazar.ui.components.CrateTally
 import dev.kevin.kevbazar.ui.components.LocalAnimated
 import dev.kevin.kevbazar.ui.components.MAX_STARS
 import dev.kevin.kevbazar.ui.components.Mascot
 import dev.kevin.kevbazar.ui.components.Mood
 import dev.kevin.kevbazar.ui.components.OutlinedText
 import dev.kevin.kevbazar.ui.components.Panel
-import dev.kevin.kevbazar.ui.components.ProgressPill
 import dev.kevin.kevbazar.ui.text.label
 import dev.kevin.kevbazar.ui.text.say
 import dev.kevin.kevbazar.ui.text.stageName
@@ -114,9 +116,9 @@ fun WinOverlay(
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
                     BazarTheme.type.display,
-                    BazarColors.Ink,
+                    BazarColors.Charcoal,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(BazarColors.White, BazarColors.Gold)),
+                    fill = Brush.verticalGradient(listOf(BazarColors.ChalkOrange, BazarColors.Fruit)),
                     outlineWidth = Dimens.titleOutline,
                 )
                 val mood = if (overlay.stars == MAX_STARS) Mood.PROUD else Mood.CHEER
@@ -131,12 +133,13 @@ fun WinOverlay(
             ) {
                 AppButton(
                     when (mode) {
-                        is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
+                        is GameMode.Route -> stringResource(Res.string.home_unpack)
                         is GameMode.Daily -> stringResource(Res.string.win_continue)
                     },
                     { onEvent(GameEvent.NextClicked) },
                     Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
                     ButtonStyle.PRIMARY,
+                    note = (mode as? GameMode.Route)?.let { stringResource(Res.string.game_level, it.number + 1) },
                 )
                 if (mode is GameMode.Route) {
                     AppButton(
@@ -172,7 +175,7 @@ private fun Stars(
             Icon(
                 BazarIcons.Star,
                 contentDescription = null,
-                tint = if (lit) BazarColors.Gold else BazarColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) BazarColors.Fruit else BazarColors.Kraft.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -187,7 +190,7 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 
 /** Le verdict, la phrase sur la performance, puis la prochaine récompense, toujours visible. */
 @Composable
-private fun Rewards(overlay: Overlay.Won) {
+private fun ColumnScope.Rewards(overlay: Overlay.Won) {
     Text(
         say(overlay.verdict),
         style = BazarTheme.type.body,
@@ -215,9 +218,9 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            CrateTally(Campaign.STAGE - overlay.toChest, Campaign.STAGE, Modifier.align(Alignment.CenterHorizontally), chalk = false)
             Text(
-                pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
+                pluralStringResource(Res.plurals.arrival_in, overlay.toChest, overlay.toChest),
                 style = BazarTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),

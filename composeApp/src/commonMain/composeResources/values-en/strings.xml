@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Resume market %1$d</string>
+    <string name="home_unpack">Unpack</string>
     <string name="home_daily_locked">Market of the day from level %1$d</string>
     <string name="home_daily_done">Market of the day done</string>
     <string name="home_daily_pitch">One hunt a day, the same for everyone</string>
@@ -11,9 +12,9 @@
         <item quantity="one">%1$d star</item>
         <item quantity="other">%1$d stars</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">Chest in %1$d market</item>
-        <item quantity="other">Chest in %1$d markets</item>
+    <plurals name="arrival_in">
+        <item quantity="one">Next delivery in %1$d market</item>
+        <item quantity="other">Next delivery in %1$d markets</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d day in a row</item>

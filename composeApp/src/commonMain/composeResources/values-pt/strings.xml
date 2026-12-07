@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Retomar o mercado %1$d</string>
+    <string name="home_unpack">Desembalar</string>
     <string name="home_daily_locked">Mercado do dia a partir do nível %1$d</string>
     <string name="home_daily_done">Mercado do dia concluído</string>
     <string name="home_daily_pitch">Uma busca por dia, a mesma para todos</string>
@@ -11,9 +12,9 @@
         <item quantity="one">%1$d estrela</item>
         <item quantity="other">%1$d estrelas</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">Baú daqui a %1$d mercado</item>
-        <item quantity="other">Baú daqui a %1$d mercados</item>
+    <plurals name="arrival_in">
+        <item quantity="one">Próxima entrega daqui a %1$d mercado</item>
+        <item quantity="other">Próxima entrega daqui a %1$d mercados</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d dia seguido</item>

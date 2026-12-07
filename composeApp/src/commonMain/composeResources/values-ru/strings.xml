@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Продолжить рынок %1$d</string>
+    <string name="home_unpack">Разложить</string>
     <string name="home_daily_locked">Рынок дня — с уровня %1$d</string>
     <string name="home_daily_done">Рынок дня пройден</string>
     <string name="home_daily_pitch">Один поиск в день, одинаковый для всех</string>
@@ -13,11 +14,11 @@
         <item quantity="many">%1$d звёзд</item>
         <item quantity="other">%1$d звезды</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">Сундук через %1$d рынок</item>
-        <item quantity="few">Сундук через %1$d рынка</item>
-        <item quantity="many">Сундук через %1$d рынков</item>
-        <item quantity="other">Сундук через %1$d рынка</item>
+    <plurals name="arrival_in">
+        <item quantity="one">Новый привоз через %1$d рынок</item>
+        <item quantity="few">Новый привоз через %1$d рынка</item>
+        <item quantity="many">Новый привоз через %1$d рынков</item>
+        <item quantity="other">Новый привоз через %1$d рынка</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d день подряд</item>

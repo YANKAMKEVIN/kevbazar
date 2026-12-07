@@ -1,8 +1,11 @@
 package dev.kevin.kevbazar.ui.game
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,7 +23,11 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -38,6 +45,7 @@ import dev.kevin.kevbazar.ui.components.LocalAnimated
 import dev.kevin.kevbazar.ui.components.ScreenBackground
 import dev.kevin.kevbazar.ui.scene.Pen
 import dev.kevin.kevbazar.ui.scene.drawKind
+import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.Dimens
 import dev.kevin.kevbazar.ui.theme.Spacing
 import dev.kevin.kit.ui.KeepScreenOn
@@ -92,35 +100,38 @@ fun GameScreenContent(
         glide(from, from.centeredOn(focus.x, focus.y), animated, now) { view = it }
     }
     ScreenBackground(Modifier.testTag("ecran-partie")) {
-        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-            GameTopBar(state, onEvent)
-            MessageStrip(state, onEvent, Modifier.widthIn(max = Dimens.contentMaxWidth))
-            Box(
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .clipToBounds()
-                    .onGloballyPositioned { marketAt = it.positionInRoot() }
-                    .onSizeChanged { s ->
-                        val w = s.width.toFloat()
-                        val h = s.height.toFloat()
-                        if (w > 0f && h > 0f) view = view?.resized(w, h) ?: Viewport.start(panorama.width, w, h)
-                    },
-            ) {
-                view?.let { v ->
-                    PanoramaView(state, scene, frame, v, { view = it }, onEvent)
-                    BabouBadge(state, v, scene.babouShake(frame), Modifier.align(Alignment.BottomStart).padding(Spacing.xs))
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // En paysage, la liste et les outils partagent une seule rangée : le marché garde de la hauteur.
+            val compact = maxWidth > maxHeight
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                GameTopBar(state, onEvent)
+                MessageStrip(
+                    state,
+                    onEvent,
+                    Modifier.widthIn(max = Dimens.contentMaxWidth),
+                    if (compact) Dimens.messageStripCompact else Dimens.messageStrip,
+                )
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .clipToBounds()
+                        .onGloballyPositioned { marketAt = it.positionInRoot() }
+                        .onSizeChanged { s ->
+                            val w = s.width.toFloat()
+                            val h = s.height.toFloat()
+                            if (w > 0f && h > 0f) view = view?.resized(w, h) ?: Viewport.start(panorama.width, w, h)
+                        },
+                ) {
+                    view?.let { v ->
+                        PanoramaView(state, scene, frame, v, { view = it }, onEvent)
+                        BabouBadge(state, v, scene.babouShake(frame), Modifier.align(Alignment.BottomStart).padding(Spacing.xs))
+                    }
+                }
+                Counter(compact, { WantBar(state, scene, frame, onEvent, { i, at -> chips[i] = at }, it) }) {
+                    GameToolBar(state, view, onEvent, compact)
                 }
             }
-            WantBar(
-                state,
-                scene,
-                frame,
-                onEvent,
-                { i, at -> chips[i] = at },
-                Modifier.widthIn(max = Dimens.contentMaxWidth),
-            )
-            GameToolBar(state, view, onEvent)
         }
         view?.let { v -> Flights(state, scene, frame, v, marketAt) { chips[it] } }
         when (val overlay = state.overlay) {
@@ -130,6 +141,38 @@ fun GameScreenContent(
             is Overlay.Lost -> LostOverlay(overlay, state.canRetry, onEvent)
         }
     }
+}
+
+/**
+ * Le rebord de l'étal, sous le marché : la liste à trouver puis les outils, l'une au-dessus de l'autre
+ * en portrait, côte à côte en paysage ([compact]). [list] reçoit le modificateur de sa largeur.
+ */
+@Composable
+private fun Counter(
+    compact: Boolean,
+    list: @Composable (Modifier) -> Unit,
+    tools: @Composable () -> Unit,
+) {
+    val edge = Modifier.fillMaxWidth().drawBehind { drawCounterEdge() }.padding(top = Dimens.counterEdge)
+    if (compact) {
+        Row(edge, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            list(Modifier.weight(1f, fill = false))
+            tools()
+        }
+    } else {
+        Column(edge, horizontalAlignment = Alignment.CenterHorizontally) {
+            list(Modifier.widthIn(max = Dimens.contentMaxWidth))
+            tools()
+        }
+    }
+}
+
+/** Le rebord de l'étal sous le marché : une planche de bois blond, sa tranche, son ombre. */
+private fun DrawScope.drawCounterEdge() {
+    val edge = Dimens.counterEdge.toPx()
+    drawRect(COUNTER_SHADOW, Offset(0f, edge), Size(size.width, edge))
+    drawRect(BazarColors.Pine, Offset.Zero, Size(size.width, edge * EDGE_TOP))
+    drawRect(BazarColors.PineShade, Offset(0f, edge * EDGE_TOP), Size(size.width, edge * (1 - EDGE_TOP)))
 }
 
 /** Amène la vue de [from] à [to] en douceur (d'un coup si les animations sont coupées). */
@@ -185,4 +228,6 @@ private fun Flights(
 }
 
 private const val GLIDE_MS = 520f
+private const val EDGE_TOP = 0.6f
+private val COUNTER_SHADOW = Color(0x40000000)
 private const val SHRINK = 0.6f

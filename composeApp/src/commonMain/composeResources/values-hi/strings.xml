@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">बाज़ार %1$d फिर से शुरू करें</string>
+    <string name="home_unpack">सामान सजाओ</string>
     <string name="home_daily_locked">आज का बाज़ार लेवल %1$d से</string>
     <string name="home_daily_done">आज का बाज़ार पूरा</string>
     <string name="home_daily_pitch">रोज़ एक खोज, सबके लिए एक जैसी</string>
@@ -11,9 +12,9 @@
         <item quantity="one">%1$d सितारा</item>
         <item quantity="other">%1$d सितारे</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">%1$d बाज़ार बाद संदूक</item>
-        <item quantity="other">%1$d बाज़ार बाद संदूक</item>
+    <plurals name="arrival_in">
+        <item quantity="one">%1$d बाज़ार बाद नया माल</item>
+        <item quantity="other">%1$d बाज़ार बाद नया माल</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">लगातार %1$d दिन</item>

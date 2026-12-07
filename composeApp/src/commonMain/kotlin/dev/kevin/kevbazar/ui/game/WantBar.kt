@@ -2,10 +2,10 @@ package dev.kevin.kevbazar.ui.game
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,14 +13,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -96,7 +101,6 @@ private fun WantChip(
         } else {
             stringResource(Res.string.want_progress, say(card.ask), pose.shown, card.count)
         }
-    val shape = RoundedCornerShape(Dimens.cardRadius / 2)
     Box(
         Modifier
             .size(Dimens.wantCard)
@@ -107,31 +111,20 @@ private fun WantChip(
                 scaleX = pose.scale
                 scaleY = pose.scale
                 translationX = pose.shake * shake
-            }.clip(shape)
-            .background(if (done) BazarColors.CreamDeep else BazarColors.Paper)
-            .border(Dimens.border, if (done) BazarColors.Gold else BazarColors.Line, shape)
+            }.drawBehind { drawHangingTag(done) }
             .clickable { onEvent(GameEvent.WantTapped(index)) }
             .testTag("liste-$index")
             .semantics { contentDescription = said },
     ) {
-        if (card.clue == Clue.RIDDLE) {
-            Text("?", style = BazarTheme.type.heading, modifier = Modifier.align(Alignment.Center).clearAndSetSemantics {})
-        } else {
-            Canvas(Modifier.fillMaxSize().padding(Spacing.s).clearAndSetSemantics {}) {
-                val pen = Pen(this, 1f)
-                val silhouette = card.clue == Clue.SILHOUETTE
-                (if (silhouette) pen.with(mono = BazarColors.Ink) else pen).drawKind(card.kind, fit(card.kind, size.width, size.height))
-            }
-        }
+        ChipDrawing(card)
         if (card.count > 1 && !done) {
             Text(
                 "${pose.shown}/${card.count}",
-                style = BazarTheme.type.label,
+                style = BazarTheme.type.label.copy(color = BazarColors.Chalk),
                 modifier =
                     Modifier
                         .align(Alignment.BottomEnd)
-                        .clip(CircleShape)
-                        .background(BazarColors.White)
+                        .background(BazarColors.Slate)
                         .padding(horizontal = Spacing.xs)
                         .clearAndSetSemantics {},
             )
@@ -140,16 +133,63 @@ private fun WantChip(
             Icon(
                 BazarIcons.Check,
                 contentDescription = null,
-                tint = BazarColors.Ink,
+                tint = BazarColors.Kraft,
                 modifier =
                     Modifier
                         .align(Alignment.TopEnd)
                         .size(Dimens.starSmall)
                         .clip(CircleShape)
-                        .background(BazarColors.Gold),
+                        .background(BazarColors.Awning),
             )
         }
     }
+}
+
+/** Ce que montre l'étiquette : l'objet, son ombre seule, ou un « ? » tamponné pour l'énigme. */
+@Composable
+private fun BoxScope.ChipDrawing(card: WantCard) {
+    if (card.clue == Clue.RIDDLE) {
+        Text(
+            "?",
+            style = BazarTheme.type.title.copy(color = BazarColors.FruitInk),
+            modifier = Modifier.align(Alignment.Center).clearAndSetSemantics {},
+        )
+        return
+    }
+    Canvas(
+        Modifier
+            .fillMaxSize()
+            .padding(top = Spacing.m, start = Spacing.s, end = Spacing.s, bottom = Spacing.xs)
+            .clearAndSetSemantics {},
+    ) {
+        val pen = Pen(this, 1f)
+        val silhouette = card.clue == Clue.SILHOUETTE
+        (if (silhouette) pen.with(mono = BazarColors.Ink) else pen).drawKind(card.kind, fit(card.kind, size.width, size.height))
+    }
+}
+
+/**
+ * L'étiquette pendue d'une ligne de la liste : kraft aux deux coins du haut coupés, œillet en haut,
+ * ombre sur le rebord. Faite, elle fonce et reçoit la coche verte (la coche le dit, pas la couleur seule).
+ */
+private fun DrawScope.drawHangingTag(done: Boolean) {
+    val notch = Dimens.tagNotch.toPx()
+    val tag =
+        Path().apply {
+            moveTo(notch, 0f)
+            lineTo(size.width - notch, 0f)
+            lineTo(size.width, notch)
+            lineTo(size.width, size.height)
+            lineTo(0f, size.height)
+            lineTo(0f, notch)
+            close()
+        }
+    translate(left = 1f, top = Dimens.crateDrop.toPx() / 2) { drawPath(tag, TAG_SHADOW) }
+    drawPath(tag, if (done) BazarColors.KraftDeep else BazarColors.Kraft)
+    drawPath(tag, BazarColors.KraftEdge, style = Stroke(EDGE))
+    val hole = Offset(size.width / 2, notch * HOLE_AT)
+    drawCircle(BazarColors.Wall, Dimens.tagHole.toPx(), hole)
+    drawCircle(BazarColors.KraftEdge, Dimens.tagHole.toPx(), hole, style = Stroke(EDGE))
 }
 
 /** La boîte (en pixels) où dessiner [kind] dans une case de [w] x [h], en gardant ses proportions. */
@@ -163,3 +203,6 @@ internal fun fit(
 }
 
 private const val PER_ROW = 5
+private const val EDGE = 1.2f
+private const val HOLE_AT = 0.7f
+private val TAG_SHADOW = Color(0x4D000000)

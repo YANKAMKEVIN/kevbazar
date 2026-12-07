@@ -5,6 +5,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le marché %1$d</string>
+    <string name="home_unpack">Déballer</string>
     <string name="home_daily_locked">Marché du jour dès le niveau %1$d</string>
     <string name="home_daily_done">Marché du jour fini</string>
     <string name="home_daily_pitch">Une chine par jour, la même pour tous</string>
@@ -12,9 +13,9 @@
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
-    <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d marché</item>
-        <item quantity="other">Coffre dans %1$d marchés</item>
+    <plurals name="arrival_in">
+        <item quantity="one">Prochain arrivage dans %1$d marché</item>
+        <item quantity="other">Prochain arrivage dans %1$d marchés</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>

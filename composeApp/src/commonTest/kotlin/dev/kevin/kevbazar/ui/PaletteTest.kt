@@ -29,7 +29,7 @@ class PaletteTest {
     }
 
     @Test
-    fun `textes de l'ecran - encre sur or - blanc sur l'action - rouge sur papier`() {
+    fun `textes du jeu - encre sur or - blanc sur l'action - rouge sur papier`() {
         val pairs =
             listOf(
                 "encre sur jaune" to (BazarColors.Ink to BazarColors.Gold),
@@ -43,7 +43,50 @@ class PaletteTest {
         }
     }
 
+    @Test
+    fun `l'etal - craie sur l'ardoise - encre sur le kraft - kraft sur les planches`() {
+        val pairs =
+            listOf(
+                "craie sur l'ardoise" to (BazarColors.Chalk to BazarColors.Slate),
+                "craie orange sur l'ardoise" to (BazarColors.ChalkOrange to BazarColors.Slate),
+                "craie verte sur l'ardoise" to (BazarColors.ChalkGreen to BazarColors.Slate),
+                "craie rouge sur l'ardoise" to (BazarColors.ChalkRed to BazarColors.Slate),
+                "libellé des cagettes sur l'étiquette" to (BazarColors.Charcoal to BazarColors.Kraft),
+                "tampon orange sur l'étiquette" to (BazarColors.FruitInk to BazarColors.Kraft),
+                "encre sur le kraft" to (BazarColors.Ink to BazarColors.Kraft),
+                "encre sur le kraft foncé" to (BazarColors.Ink to BazarColors.KraftDeep),
+                "encre douce sur le kraft" to (BazarColors.InkSoft to BazarColors.Kraft),
+                "encre douce sur le kraft foncé" to (BazarColors.InkSoft to BazarColors.KraftDeep),
+                "kraft sur les planches" to (BazarColors.Kraft to BazarColors.Wall),
+                "kraft sur les planches claires" to (BazarColors.Kraft to BazarColors.WallLight),
+                "kraft sur le voile" to (BazarColors.Kraft to Color(Palette.SCRIM_SOLID)),
+            )
+        pairs.forEach { (name, colors) ->
+            val ratio = ColorMath.contrast(argb(colors.first), argb(colors.second))
+            assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
+        }
+    }
+
+    @Test
+    fun `l'etal - les objets et les signes se detachent de leur fond`() {
+        val symbols =
+            listOf(
+                "étoile sur l'étiquette" to (BazarColors.FruitInk to BazarColors.Kraft),
+                "icône sur le sac orange" to (BazarColors.Charcoal to BazarColors.Fruit),
+                "icône sur la cagette" to (BazarColors.Charcoal to BazarColors.Kraft),
+                "cagette sur les planches" to (BazarColors.Pine to BazarColors.Wall),
+                "cadre de l'ardoise sur les planches" to (BazarColors.Pine to BazarColors.Wall),
+                "étiquette sur la bâche verte" to (BazarColors.Kraft to BazarColors.Awning),
+                "coche faite sur le kraft" to (BazarColors.Awning to BazarColors.KraftDeep),
+            )
+        symbols.forEach { (name, colors) ->
+            val ratio = ColorMath.contrast(argb(colors.first), argb(colors.second))
+            assertTrue(ratio >= SYMBOL_CONTRAST, "$name : $ratio")
+        }
+    }
+
     private companion object {
         const val TEXT_CONTRAST = 4.5
+        const val SYMBOL_CONTRAST = 3.0
     }
 }

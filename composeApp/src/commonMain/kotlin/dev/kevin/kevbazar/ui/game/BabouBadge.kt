@@ -1,15 +1,12 @@
 package dev.kevin.kevbazar.ui.game
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -28,6 +25,7 @@ import dev.kevin.kevbazar.scene.Viewport
 import dev.kevin.kevbazar.scene.Warmth
 import dev.kevin.kevbazar.ui.components.Mascot
 import dev.kevin.kevbazar.ui.components.Mood
+import dev.kevin.kevbazar.ui.components.priceTag
 import dev.kevin.kevbazar.ui.theme.BazarColors
 import dev.kevin.kevbazar.ui.theme.BazarTheme
 import dev.kevin.kevbazar.ui.theme.Dimens
@@ -81,12 +79,11 @@ fun BabouBadge(
         if (word != null) {
             Text(
                 word,
-                style = BazarTheme.type.label,
+                style = BazarTheme.type.label.copy(color = BazarColors.Charcoal),
                 modifier =
                     Modifier
-                        .clip(CircleShape)
-                        .background(BazarColors.Paper)
-                        .padding(horizontal = Spacing.s)
+                        .priceTag()
+                        .padding(horizontal = Spacing.xs)
                         .clearAndSetSemantics {},
             )
         }
