@@ -128,17 +128,18 @@ private fun titles(mode: GameMode): Pair<String, String?> =
 
 /**
  * Les deux outils, gratuits et sans limite, posés sur le rebord de l'étal comme deux sacs en papier :
- * l'indice et recommencer la chine depuis le début.
+ * l'indice et recommencer la chine depuis le début. [compact] : la rangée ne prend que sa place (paysage).
  */
 @Composable
 fun GameToolBar(
     state: GameUiState,
     view: Viewport?,
     onEvent: (GameEvent) -> Unit,
+    compact: Boolean = false,
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
+        (if (compact) Modifier else Modifier.fillMaxWidth()).height(Dimens.toolBar).padding(horizontal = Spacing.l),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {

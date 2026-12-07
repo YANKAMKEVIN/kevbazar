@@ -1,8 +1,11 @@
 package dev.kevin.kevbazar.ui.game
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -97,39 +100,37 @@ fun GameScreenContent(
         glide(from, from.centeredOn(focus.x, focus.y), animated, now) { view = it }
     }
     ScreenBackground(Modifier.testTag("ecran-partie")) {
-        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-            GameTopBar(state, onEvent)
-            MessageStrip(state, onEvent, Modifier.widthIn(max = Dimens.contentMaxWidth))
-            Box(
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .clipToBounds()
-                    .onGloballyPositioned { marketAt = it.positionInRoot() }
-                    .onSizeChanged { s ->
-                        val w = s.width.toFloat()
-                        val h = s.height.toFloat()
-                        if (w > 0f && h > 0f) view = view?.resized(w, h) ?: Viewport.start(panorama.width, w, h)
-                    },
-            ) {
-                view?.let { v ->
-                    PanoramaView(state, scene, frame, v, { view = it }, onEvent)
-                    BabouBadge(state, v, scene.babouShake(frame), Modifier.align(Alignment.BottomStart).padding(Spacing.xs))
-                }
-            }
-            Column(
-                Modifier.fillMaxWidth().drawBehind { drawCounterEdge() }.padding(top = Dimens.counterEdge),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                WantBar(
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // En paysage, la liste et les outils partagent une seule rangée : le marché garde de la hauteur.
+            val compact = maxWidth > maxHeight
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                GameTopBar(state, onEvent)
+                MessageStrip(
                     state,
-                    scene,
-                    frame,
                     onEvent,
-                    { i, at -> chips[i] = at },
                     Modifier.widthIn(max = Dimens.contentMaxWidth),
+                    if (compact) Dimens.messageStripCompact else Dimens.messageStrip,
                 )
-                GameToolBar(state, view, onEvent)
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .clipToBounds()
+                        .onGloballyPositioned { marketAt = it.positionInRoot() }
+                        .onSizeChanged { s ->
+                            val w = s.width.toFloat()
+                            val h = s.height.toFloat()
+                            if (w > 0f && h > 0f) view = view?.resized(w, h) ?: Viewport.start(panorama.width, w, h)
+                        },
+                ) {
+                    view?.let { v ->
+                        PanoramaView(state, scene, frame, v, { view = it }, onEvent)
+                        BabouBadge(state, v, scene.babouShake(frame), Modifier.align(Alignment.BottomStart).padding(Spacing.xs))
+                    }
+                }
+                Counter(compact, { WantBar(state, scene, frame, onEvent, { i, at -> chips[i] = at }, it) }) {
+                    GameToolBar(state, view, onEvent, compact)
+                }
             }
         }
         view?.let { v -> Flights(state, scene, frame, v, marketAt) { chips[it] } }
@@ -138,6 +139,30 @@ fun GameScreenContent(
             Overlay.Pause -> PauseSheet(onEvent)
             is Overlay.Won -> WinOverlay(overlay, state.mode, onEvent, onStar, onChest)
             is Overlay.Lost -> LostOverlay(overlay, state.canRetry, onEvent)
+        }
+    }
+}
+
+/**
+ * Le rebord de l'étal, sous le marché : la liste à trouver puis les outils, l'une au-dessus de l'autre
+ * en portrait, côte à côte en paysage ([compact]). [list] reçoit le modificateur de sa largeur.
+ */
+@Composable
+private fun Counter(
+    compact: Boolean,
+    list: @Composable (Modifier) -> Unit,
+    tools: @Composable () -> Unit,
+) {
+    val edge = Modifier.fillMaxWidth().drawBehind { drawCounterEdge() }.padding(top = Dimens.counterEdge)
+    if (compact) {
+        Row(edge, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            list(Modifier.weight(1f, fill = false))
+            tools()
+        }
+    } else {
+        Column(edge, horizontalAlignment = Alignment.CenterHorizontally) {
+            list(Modifier.widthIn(max = Dimens.contentMaxWidth))
+            tools()
         }
     }
 }

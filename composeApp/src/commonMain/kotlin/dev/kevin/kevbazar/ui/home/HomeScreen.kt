@@ -103,5 +103,5 @@ private fun Landscape(
 }
 
 private const val BUTTON_AT = 0.73f
-private const val MASCOT_SHARE = 0.15f
+private const val MASCOT_SHARE = 0.17f
 private const val SHELF_WIDE = 1.6f

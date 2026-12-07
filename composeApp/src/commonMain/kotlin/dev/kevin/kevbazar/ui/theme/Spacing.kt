@@ -87,9 +87,10 @@ object Dimens {
     val tagHole = 3.5.dp
     val tagNotch = 10.dp
     val chalkIcon = 18.dp
-    val tallyCrate = 14.dp
-    val mascotHome = 104.dp
+    val tallyCrate = 16.dp
+    val mascotHome = 124.dp
     val signMaxWidth = 340.dp
     val titleTagMax = 190.dp
     val counterEdge = 10.dp
+    val messageStripCompact = 52.dp
 }

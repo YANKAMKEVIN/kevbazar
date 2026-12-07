@@ -80,7 +80,7 @@ private fun DrawScope.drawChalkDust() {
 private val DROP = Color(0x59000000)
 private val NAIL = Color(0x995A3B25)
 private const val SHADE = 0.78f
-private const val DUST_HEIGHT = 0.3f
+private const val DUST_HEIGHT = 0.16f
 
 /** Traînées de craie : position (x, y) et largeur, en part de l'ardoise. */
 private val DUST = listOf(Triple(0.06f, 0.12f, 0.38f), Triple(0.52f, 0.5f, 0.42f), Triple(0.22f, 0.66f, 0.3f))

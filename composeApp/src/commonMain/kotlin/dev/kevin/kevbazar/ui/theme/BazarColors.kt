@@ -56,7 +56,7 @@ object BazarColors {
 
     /** Ardoise du marchand et ses craies. */
     val Slate = Color(0xFF2B2B2B)
-    val SlateDust = Color(0x14FFFFFF)
+    val SlateDust = Color(0x0CFFFFFF)
     val Chalk = Color(0xFFF6F1E4)
     val ChalkOrange = Color(0xFFF5A66E)
     val ChalkGreen = Color(0xFFA9DDB0)

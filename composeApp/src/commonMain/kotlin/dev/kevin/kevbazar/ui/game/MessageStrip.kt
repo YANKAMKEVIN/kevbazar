@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevbazar.game.GameEvent
 import dev.kevin.kevbazar.game.GameUiState
@@ -59,10 +60,11 @@ fun MessageStrip(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
     modifier: Modifier = Modifier,
+    height: Dp = Dimens.messageStrip,
 ) {
     val message = messageFor(state)
     Box(
-        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
+        modifier.fillMaxWidth().height(height).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
@@ -86,7 +88,7 @@ fun MessageStrip(
                     Text(
                         message.text,
                         style = BazarTheme.type.onSlate.copy(fontSize = NOTE_SIZE.sp, lineHeight = NOTE_LINE.sp),
-                        maxLines = 3,
+                        maxLines = if (height < Dimens.messageStrip) 2 else 3,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
