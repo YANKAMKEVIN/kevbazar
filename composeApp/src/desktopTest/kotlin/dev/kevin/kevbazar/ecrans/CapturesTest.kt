@@ -143,23 +143,8 @@ class CapturesTest {
             assertTrue(pixels.toSet().size > MIN_COLORS, "$name : capture vide")
             val out = File("build/reports/captures/$name.png").apply { parentFile.mkdirs() }
             ImageIO.write(image, "png", out)
-            dumpToLog(name, out)
         }
         stopKoin()
-    }
-
-    // TEMPORAIRE : les artefacts de la CI ne sont pas lisibles d'ici ; l'image passe par le journal.
-    private fun dumpToLog(
-        name: String,
-        file: File,
-    ) {
-        val text =
-            java.util.Base64
-                .getEncoder()
-                .encodeToString(file.readBytes())
-        println("CAPTURE-BEGIN $name")
-        text.chunked(CHUNK).forEach { println("CAPTURE|$it") }
-        println("CAPTURE-END $name")
     }
 
     private fun ComposeUiTest.exists(tag: String) = onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
@@ -189,7 +174,6 @@ class CapturesTest {
         const val MIN_COLORS = 8
         const val PLAYED = 12
         const val SKY = 6f
-        const val CHUNK = 4000
         val MIDWAY = Progress(level = PLAYED, stars = List(PLAYED - 1) { 2 })
     }
 }
