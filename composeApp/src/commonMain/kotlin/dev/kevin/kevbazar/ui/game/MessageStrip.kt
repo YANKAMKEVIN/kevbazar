@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevbazar.game.GameEvent
 import dev.kevin.kevbazar.game.GameUiState
+import dev.kevin.kevbazar.game.Overlay
 import dev.kevin.kevbazar.game.Tone
 import dev.kevin.kevbazar.resources.Res
 import dev.kevin.kevbazar.resources.upcoming
@@ -62,7 +63,8 @@ fun MessageStrip(
     modifier: Modifier = Modifier,
     height: Dp = Dimens.messageStrip,
 ) {
-    val message = messageFor(state)
+    // À la victoire, le titre de la fête prend cette place : l'ardoise s'efface (sa place reste).
+    val message = if (state.overlay is Overlay.Won) null else messageFor(state)
     Box(
         modifier.fillMaxWidth().height(height).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
         contentAlignment = Alignment.Center,

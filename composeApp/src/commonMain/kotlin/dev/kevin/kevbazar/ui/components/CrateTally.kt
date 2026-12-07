@@ -53,5 +53,5 @@ fun CrateTally(
 
 private const val STROKE = 2f
 private const val BOX_HEIGHT = 0.62f
-private const val FRUIT = 0.26f
-private const val FRUIT_RISE = 0.2f
+private const val FRUIT = 0.3f
+private const val FRUIT_RISE = 0.05f

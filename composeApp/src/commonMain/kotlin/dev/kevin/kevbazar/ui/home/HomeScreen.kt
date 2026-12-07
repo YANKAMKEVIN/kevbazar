@@ -89,14 +89,14 @@ private fun Landscape(
     Column(Modifier.fillMaxSize()) {
         HomeAwning(state, onEvent)
         Row(
-            Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.xl),
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
                 StallSign(state, Modifier.widthIn(max = Dimens.signMaxWidth).fillMaxWidth())
             }
-            CounterShelf(Modifier.width(Dimens.mascotHome * SHELF_WIDE).height(Dimens.mascotHome))
+            CounterShelf(Modifier.width(Dimens.mascotLandscape * SHELF_WIDE).height(Dimens.mascotLandscape))
             HomeCrates(state, onEvent, Modifier.weight(1f))
         }
     }
@@ -104,4 +104,4 @@ private fun Landscape(
 
 private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.17f
-private const val SHELF_WIDE = 1.6f
+private const val SHELF_WIDE = 2.6f
